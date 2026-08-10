@@ -158,8 +158,18 @@ describe('false positives — the audit findings', () => {
   });
 
   it('ordinary English words are never heroes, even in a normal sentence', () => {
-    expect(resolveAbbreviations('PC or laptop?', idx).resolved).toEqual([]);
     expect(resolveAbbreviations('IM new here, any tips?', idx).resolved).toEqual([]);
+    expect(resolveAbbreviations('IS this any good', idx).resolved).toEqual([]);
+  });
+
+  it('PC still means Polar Captain — the game is mobile-only', () => {
+    // The audit flagged "PC or laptop?" as a false positive and that was wrong:
+    // Wittle Defender has no PC client, so nobody here is discussing one.
+    // Blocking PC would have removed a legitimate abbreviation to defend
+    // against a conversation that cannot happen in this server.
+    expect(resolveAbbreviations('is PC worth building', idx).resolved).toEqual([
+      { abbr: 'PC', hero: 'Polar Captain' },
+    ]);
   });
 
   it('but a real abbreviation in a mixed-case message still resolves', () => {

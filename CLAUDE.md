@@ -22,14 +22,26 @@ Discord hub bot for the **Tempest** guild in **Wittle Defender** (Habby). TypeSc
 ## Gotchas
 
 - Slash commands are registered per-guild on `clientReady` — no separate registration script.
-- The AI feature needs `ANTHROPIC_API_KEY` (preferred, claude-opus-5) or `OPENAI_API_KEY` (fallback, gpt-4o-mini); with neither it disables itself cleanly.
+- **Production runs OpenAI `gpt-4o-mini`, not Claude.** `createLlmClient` prefers
+  Anthropic when its key is set, but Kyle does not set it — Anthropic costs
+  roughly 5x and is not an option for the foreseeable future. Assume a SMALL
+  model when writing prompts and facts:
+  - it follows the most directive sentence it can find, and does not weigh it
+    against the surrounding data;
+  - it does not reconcile two facts that disagree — it picks one;
+  - it will not notice that a stale "no rune data" line is outranked by 72 rune
+    facts sitting beneath it.
+  So the retrieval and the facts have to be unambiguous. **The system does the
+  reasoning, not the model.** A contradiction anywhere in the corpus is a
+  coin-flip on the answer, which is why the drift guards matter more here than
+  they would with a frontier model.
 - The **weekly** memory-sync job (Sat 09:00 PT, an hour before the sync report) files LLM-extracted facts as **pending**; they only join the prompt after `/fact approve`. It was nightly — at this guild's volume that spent an LLM call most days on a handful of questions.
-- `.env` is local only. Railway needs: DISCORD_TOKEN, DISCORD_CLIENT_ID, GUILD_ID, OWNER_ID, ANTHROPIC_API_KEY, DATA_DIR (pointing at a mounted volume).
+- `.env` is local only. Railway needs: DISCORD_TOKEN, DISCORD_CLIENT_ID, GUILD_ID, OWNER_ID, OPENAI_API_KEY, DATA_DIR (pointing at a mounted volume). Do NOT set ANTHROPIC_API_KEY — createLlmClient prefers it, and it costs ~5x.
 - **Retrieval tests do not check answers.** Every test asks whether a fact is
   retrieved; none asks what the bot says. That shipped a real failure — the bot
   declined a rune question while holding 72 rune facts, because a stale spine
   instruction outranked them. Before shipping a knowledge or prompt change run
-  `ANTHROPIC_API_KEY=... npx tsx src/scripts/answer-check.ts`, which asks the
+  `OPENAI_API_KEY=... npx tsx src/scripts/answer-check.ts`, which asks the
   real model and asserts on the answer.
 - **The retrieval corpus is now OVER the prompt budget**, so `selectRelevantFacts` runs on every answer. Adding facts no longer just adds — it changes what gets selected. `npx tsx src/scripts/retrieval-report.ts "a question"` shows what a question actually retrieves.
 

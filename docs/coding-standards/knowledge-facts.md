@@ -101,9 +101,15 @@ answered in detail.
 
 **Before shipping a change to `seed-facts.ts` or `prompt.ts`, run:**
 
+```bash
+OPENAI_API_KEY=... npx tsx src/scripts/answer-check.ts
 ```
-ANTHROPIC_API_KEY=... npx tsx src/scripts/answer-check.ts
-```
+
+It runs against whichever provider the bot itself would pick — in production
+that is **gpt-4o-mini**, because Anthropic costs about 5x and is not in use.
+Write for that model: it follows the most directive sentence it finds and does
+not reconcile facts that disagree. Every contradiction in the corpus is a
+coin-flip on the answer.
 
 It asks the real model the real questions and asserts on the answer. The
 `mustNotSay` half is the important one — it catches the bot DECLINING something
@@ -125,7 +131,7 @@ second one is the thing you actually care about.
 - [ ] `npm run typecheck && npm test && npm run lint` all pass.
 - [ ] `npx tsx src/scripts/retrieval-report.ts "a question a member would ask"`
       shows the fact reaching the prompt.
-- [ ] `ANTHROPIC_API_KEY=... npx tsx src/scripts/answer-check.ts` passes — the
+- [ ] `OPENAI_API_KEY=... npx tsx src/scripts/answer-check.ts` passes — the
       bot ANSWERS correctly, not merely retrieves correctly. Retrieval passing
       while the answer is wrong is exactly how the rune-help bug shipped.
 - [ ] No fact claims ignorance of a topic another fact now covers. Check the

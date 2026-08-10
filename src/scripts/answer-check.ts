@@ -1,8 +1,16 @@
 /**
  * Ask the REAL model the REAL questions and check what it actually says.
  *
- *   ANTHROPIC_API_KEY=... npx tsx src/scripts/answer-check.ts
- *   ANTHROPIC_API_KEY=... npx tsx src/scripts/answer-check.ts --verbose
+ *   OPENAI_API_KEY=... npx tsx src/scripts/answer-check.ts
+ *   OPENAI_API_KEY=... npx tsx src/scripts/answer-check.ts --verbose
+ *
+ * Uses whichever provider the bot itself would pick, so this measures the model
+ * that actually answers members. In production that is OPENAI / gpt-4o-mini —
+ * Anthropic is roughly 5x the price and is not in use. That matters for how the
+ * knowledge base has to be written: a small model follows the most directive
+ * sentence it can find and does not reconcile contradictions. It will not
+ * notice that a stale "no rune data" line is outranked by 72 rune facts. The
+ * prompt has to be unambiguous because the model will not sort it out.
  *
  * WHY THIS EXISTS
  *
@@ -26,7 +34,7 @@
 import { buildSystemPrompt } from '../features/ai/prompt.js';
 import { SEED_FACTS } from '../features/ai/seed-facts.js';
 import { guildConfig } from '../config/guild.js';
-import { createAnthropicClient } from '../lib/llm/anthropic.js';
+import { createLlmClient } from '../lib/llm/index.js';
 import type { Fact } from '../features/ai/knowledge.js';
 
 interface Case {
@@ -101,12 +109,18 @@ const CASES: Case[] = [
   },
 ];
 
-const apiKey = process.env.ANTHROPIC_API_KEY;
-if (!apiKey) {
-  console.error('ANTHROPIC_API_KEY is not set. This script makes real API calls.\n');
-  console.error('  ANTHROPIC_API_KEY=sk-... npx tsx src/scripts/answer-check.ts');
+// Same selection the bot makes, so this checks the model members actually get.
+const llm = createLlmClient({
+  anthropicApiKey: process.env.ANTHROPIC_API_KEY,
+  openaiApiKey: process.env.OPENAI_API_KEY,
+} as never);
+
+if (!llm) {
+  console.error('No API key set. This script makes real API calls against the model the bot uses.\n');
+  console.error('  OPENAI_API_KEY=sk-... npx tsx src/scripts/answer-check.ts');
   process.exit(2);
 }
+console.log(`provider: ${llm.providerName}\n`);
 
 const verbose = process.argv.includes('--verbose');
 const facts: Fact[] = SEED_FACTS.map((s, i) => ({
@@ -121,7 +135,6 @@ const facts: Fact[] = SEED_FACTS.map((s, i) => ({
   seedKey: s.key,
 }));
 
-const llm = createAnthropicClient(apiKey);
 let failures = 0;
 
 for (const c of CASES) {

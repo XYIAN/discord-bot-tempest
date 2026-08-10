@@ -40,20 +40,25 @@ const GAME_TERMS = new Set([
 /**
  * Ordinary English words that collide with hero initials.
  *
- * Found by an audit running the resolver over realistic member messages. Two
- * live false positives, both stating the wrong hero AS FACT at the top of the
- * prompt:
+ * Found by an audit running the resolver over realistic member messages. The
+ * live false positive it caught, stating the wrong hero AS FACT at the top of
+ * the prompt:
  *
  *   "IM NEW WHAT SHOULD I BUILD"  ->  "IM = Ice Mage"
- *   "PC or laptop?"               ->  "PC = Polar Captain"
  *
- * The first is the single most common question a new member asks, which makes
- * it worse than the HP trap this module already guards against. Same trade as
- * High Priest: Ice Mage and Polar Captain can no longer be abbreviated, and
- * anyone who means them can type the name.
+ * That is the single most common question a new member asks, which makes it
+ * worse than the HP trap this module already guards against. Same trade as
+ * High Priest: Ice Mage can no longer be abbreviated, and anyone who means her
+ * can type the name.
+ *
+ * NOT in this list: PC. The audit flagged "PC or laptop?" too, and that was a
+ * bad call — Wittle Defender is mobile-only, so nobody in this Discord is
+ * talking about a PC. "PC" here means Polar Captain, and blocking it would
+ * remove a legitimate abbreviation to guard a conversation that cannot happen.
+ * Only block a word members plausibly type in THIS server.
  */
 const ENGLISH_WORDS = new Set([
-  'IM', 'PC', 'AM', 'IS', 'IT', 'IN', 'ON', 'OK', 'SO', 'NO', 'MY', 'BE',
+  'IM', 'AM', 'IS', 'IT', 'IN', 'ON', 'OK', 'SO', 'NO', 'MY', 'BE',
   'DO', 'GO', 'UP', 'WE', 'HE', 'AT', 'TO', 'OF', 'OR', 'IF', 'AN', 'AS',
   'BY', 'ME', 'US', 'ALL', 'AND', 'BUT', 'FOR', 'NOT', 'THE', 'YOU', 'WHO',
   'HOW', 'WHY', 'CAN', 'GET', 'NEW', 'ONE', 'TWO', 'ANY', 'OUT', 'NOW',
