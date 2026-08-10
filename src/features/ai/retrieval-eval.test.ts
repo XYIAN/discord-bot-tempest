@@ -579,6 +579,40 @@ describe('the "what I do not know" fact must not outlive the gap', () => {
     }
   });
 
+  it('NO fact anywhere describes runes as an uncaptured system', () => {
+    // Fixing the gap fact was not enough — exweapon-frostwolf-king carried the
+    // identical stale list ("Sigil, Gear, Rune, Emblem or Pantheon") and was
+    // found only by an audit. Patching facts one at a time is how the second
+    // copy survived the first fix, so this checks the WHOLE corpus.
+    //
+    // The rule: if any rune facts exist, no fact may place rune/treasure in a
+    // list of things whose contents are not captured.
+    const runeFactCount = SEED_FACTS.filter((f) => /^runes?-/.test(f.key)).length;
+    if (runeFactCount === 0) return;
+
+    // Sentence-scoped on purpose. An earlier version of this test used a
+    // ±260-character window for the exemption and passed when sabotaged,
+    // because it picked up "ARE captured" from a DIFFERENT sentence further
+    // along the same fact. A window is not a scope.
+    const UNCAPTURED_NEAR_RUNE =
+      /(uncaptured|not captured|no data|nothing about|do(?:es)? not have)[^.]{0,120}\brunes?\b|\brunes?\b[^.]{0,80}(uncaptured|not captured|no data)/i;
+
+    const offenders = SEED_FACTS.filter((f) => {
+      if (f.key === 'runes-coverage-caveat') return false; // legitimately states per-element gaps
+      // Split into sentences and judge each on its own.
+      return f.text.split(/(?<=[.!?])\s+/).some((sentence) => {
+        if (!UNCAPTURED_NEAR_RUNE.test(sentence)) return false;
+        // Exempt only if THIS sentence carves treasures out.
+        return !/DOES NOT APPLY|ARE captured|IS held|NOT treasures\/runes/i.test(sentence);
+      });
+    }).map((f) => f.key);
+
+    expect(
+      offenders,
+      `${runeFactCount} rune facts exist, but these describe runes as uncaptured: ${offenders.join(', ')}`,
+    ).toEqual([]);
+  });
+
   it('the coverage caveat leads with what IS known, not with what is missing', () => {
     // Paired failure. The caveat opened "IMPORTANT — ... data is INCOMPLETE"
     // and, sitting in the spine next to the gap fact, added a second voice

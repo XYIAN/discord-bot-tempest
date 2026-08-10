@@ -4,6 +4,24 @@ All notable changes to Tempest Bot. The deploy pipeline posts the section
 matching the current package.json version to #changelog automatically —
 if a version has no section here, the git commit message is posted instead.
 
+## [0.6.2] - 2026-08-10
+
+### Two more places the bot was told it didn't know things it knows
+
+Follow-up to 0.6.1. Fixing one fact wasn't enough — an audit of the whole corpus found the same stale sentence living somewhere else, which is exactly how the first copy survived the first fix.
+
+**`exweapon-frostwolf-king` carried the identical list**: "so they belong to one of the uncaptured systems — Sigil, Gear, **Rune**, Emblem or Pantheon." It now names only the genuinely uncaptured screens, and points at Northern Tyrant's actual treasure, Icebound Fang.
+
+**"Gear" meant two different things.** The gap fact says there's no data on the Gear *button*. But 83 facts — including all 41 EX-Weapon entries — are filed under a knowledge category also called *gear*, which the bot sees as a section heading. The fact now spells out the difference, so an EX-Weapon question can't be declined on the strength of it.
+
+**Void Witch's entry was stale.** A fact said three lineup heroes had uncaptured kits. True when written, but her treasure Phase Anchor since named two of her abilities. It now states what IS known for each and what genuinely isn't.
+
+### The guard now covers the whole corpus
+
+The previous test only checked the one fact everybody remembered to look at. It now scans **every** fact for any sentence placing runes among uncaptured systems.
+
+Written carefully, because the first attempt passed when sabotaged: it used a ±260-character window to spot the "treasures ARE captured" exemption, and picked that phrase up from a *different sentence* in the same fact. A window is not a scope. It now splits into sentences and judges each alone — verified by restoring the original bad wording, which names the offending fact.
+
 ## [0.6.1] - 2026-08-10
 
 ### "I need rune help" got "I don't have rune data" — while holding 72 rune facts

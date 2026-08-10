@@ -1788,7 +1788,7 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'gap-runes-treasures-pantheon',
     category: 'general',
-    text: 'Tempest AI has no data yet on FOUR systems in Wittle Defender: sigils, gear, emblems and the pantheon. It knows they exist as buttons on every hero page but nothing about their contents, so for those four say so plainly and invite /fact add. THIS DOES NOT APPLY TO TREASURES, which members call runes: treasure/rune data IS held in detail — dozens of named treasures with full skill ladders — so never cite this fact to decline a rune or treasure question. If someone asks for rune help, answer from the treasure facts.',
+    text: 'Tempest AI has no data yet on the contents of FOUR hero-page screens in Wittle Defender: the Sigil, Gear, Emblem and Pantheon buttons. NOTE the word gear here means that BUTTON only — EX-Weapons are filed under a knowledge category also called gear and ARE captured in full, so never decline an EX-Weapon question on the strength of this fact. It knows they exist as buttons on every hero page but nothing about their contents, so for those four say so plainly and invite /fact add. THIS DOES NOT APPLY TO TREASURES, which members call runes: treasure/rune data IS held in detail — dozens of named treasures with full skill ladders — so never cite this fact to decline a rune or treasure question. If someone asks for rune help, answer from the treasure facts.',
   },
   {
     key: 'gap-meta-and-tier-lists',
@@ -1970,7 +1970,7 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'gap-lineup-heroes-not-captured',
     category: 'heroes',
-    text: 'Three heroes named in Habby\'s recommended lineups are missing from Tempest AI\'s captured hero data: Void Witch (Celine), Peacekeeper (Karl) and Elemental Invoker (Omnis), all from the Top Xenoscape Lineup. They exist in the game and their identity is confirmed, but their skills, passives and Ascends have not been captured yet - say so rather than guessing at their kits.',
+    text: 'Three heroes from Habby\'s Top Xenoscape Lineup have only PARTIAL data in Tempest AI: Void Witch (Celine), Peacekeeper (Karl) and Elemental Invoker (Omnis). Their identity — element, role, lineup position — IS captured and can be answered normally. What is missing is their full kit: passives, Ascends and most skills. The exception is Void Witch, whose treasure Phase Anchor names two of her abilities, Piercing Sight and Planar Rift. Answer what is known, and say the rest of the kit is uncaptured rather than guessing at it.',
   },
   {
     key: 'hero-void-witch-identity',
@@ -2104,7 +2104,7 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'exweapon-frostwolf-king',
     category: 'gear',
-    text: 'Northern Tyrant\'s "Frostwolf King" and "Frost Shred" are NOT EX-Weapon content in Wittle Defender. Four capture passes covering all 26 EX-Weapon screens, including his own [Glacial War Axe], found neither name anywhere. They appear only in his tier-3 Ascend and in the Tropical Wanderer skin skill, so they belong to one of the uncaptured systems - Sigil, Gear, Rune, Emblem or Pantheon.',
+    text: 'Northern Tyrant\'s "Frostwolf King" and "Frost Shred" are NOT EX-Weapon content in Wittle Defender. Four capture passes covering all 26 EX-Weapon screens, including his own [Glacial War Axe], found neither name anywhere. They appear only in his tier-3 Ascend and in the Tropical Wanderer skin skill, so they belong to one of the systems whose contents are not captured: the Sigil, Gear, Emblem or Pantheon screens. NOT treasures/runes — those ARE captured in detail, and Northern Tyrant\'s treasure is Icebound Fang.',
   },
   {
     key: 'exweapon-frost-lich-two-dragons',
