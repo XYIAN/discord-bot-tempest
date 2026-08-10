@@ -4,6 +4,24 @@ All notable changes to Tempest Bot. The deploy pipeline posts the section
 matching the current package.json version to #changelog automatically —
 if a version has no section here, the git commit message is posted instead.
 
+## [0.6.1] - 2026-08-10
+
+### "I need rune help" got "I don't have rune data" — while holding 72 rune facts
+
+A member asked for rune help and the bot said it had no information on the rune systems. It had **72 rune facts in that exact prompt**, 62 of them named treasures with full skill ladders.
+
+Retrieval was working perfectly. The problem was a leftover instruction.
+
+The "what I don't know" fact rides in *every* prompt and listed `Sigil, Gear, **Rune**, Emblem and Pantheon` as systems with "nothing about their contents", then said "say so and invite /fact add". That is an **instruction**, and an instruction beats scattered data every time — so the bot dutifully declined a question it could have answered in detail.
+
+When the rune facts landed, that fact was edited to drop "runes" from its opening sentence, but the word survived in the middle of a list. The guard that was supposed to catch exactly this only matched lowercase plural `runes`, so capital singular `Rune` sailed straight through it.
+
+Both are fixed. The gap fact now names only the four systems that really are unknown and carries an explicit carve-out saying treasure/rune questions must be answered from the treasure facts. The coverage fact used to open with "IMPORTANT — data is INCOMPLETE", which put a second "I'm ignorant" voice in every prompt; it now opens by stating what *is* known and mentions the gaps after.
+
+The guard now reads the enumerated list rather than the whole sentence, and matches the word in any casing or number. Verified by putting "Rune" back — both tests go red with the exact reason.
+
+**Nothing about Fire or Electro changed** — those genuinely have no data, and the bot will still say so.
+
 ## [0.6.0] - 2026-08-06
 
 ### Treasures — and a silent bug that was breaking answers all along

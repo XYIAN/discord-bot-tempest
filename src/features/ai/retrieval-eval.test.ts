@@ -548,6 +548,49 @@ describe('the "what I do not know" fact must not outlive the gap', () => {
     expect(spineKeys()).toContain(GAP_KEY);
   });
 
+  it('the gap fact does not list Rune among the systems it lacks data on', () => {
+    // THE LIVE FAILURE. A member asked "I need rune help" and the bot replied
+    // "I currently don't have specific information on sigils, gear, emblems, or
+    // the rune systems" — while 72 rune facts, 62 of them named treasures, were
+    // in that very prompt.
+    //
+    // Retrieval was fine. The gap fact listed "Sigil, Gear, Rune, Emblem and
+    // Pantheon" and said "nothing about their contents... say so and invite
+    // /fact add". That is an INSTRUCTION, and an instruction beats scattered
+    // data every time — the fact/rule/code lesson, hitting us from the other
+    // direction: a stale rule actively suppressing good data.
+    //
+    // The original guard below only matched lowercase plural "runes", so
+    // capital singular "Rune" sailed through it. This checks the word in any
+    // form, because the model does not care about our casing.
+    const text = gapFact()!.text;
+    const runeMentions = [...text.matchAll(/\brunes?\b/gi)].map((m) => m.index ?? 0);
+    for (const at of runeMentions) {
+      // Every mention must be part of the carve-out, never part of the
+      // "no data" list. The carve-out is the clause that says treasures ARE
+      // covered; assert the sentence containing the mention is affirmative.
+      const sentenceStart = text.lastIndexOf('.', at) + 1;
+      const sentenceEnd = text.indexOf('.', at);
+      const sentence = text.slice(sentenceStart, sentenceEnd === -1 ? undefined : sentenceEnd);
+      expect(
+        sentence,
+        `"rune" appears in a sentence that reads as a gap: "${sentence.trim()}"`,
+      ).toMatch(/DOES NOT APPLY|IS held|answer from|never cite/i);
+    }
+  });
+
+  it('the coverage caveat leads with what IS known, not with what is missing', () => {
+    // Paired failure. The caveat opened "IMPORTANT — ... data is INCOMPLETE"
+    // and, sitting in the spine next to the gap fact, added a second voice
+    // telling the model it was ignorant. Both facts are true; leading with the
+    // negative made the bot decline questions it could answer.
+    const caveat = ALL_FACTS.find((f) => f.seedKey === 'runes-coverage-caveat');
+    expect(caveat).toBeDefined();
+    const opening = caveat!.text.slice(0, 120);
+    expect(opening).toMatch(/HAS substantial|HAS .* data/i);
+    expect(opening).not.toMatch(/INCOMPLETE|no data|nothing/i);
+  });
+
   for (const [topic, keyPattern] of TOPICS) {
     it(`if ${topic} facts exist, the gap fact no longer claims there are none`, () => {
       const contentFacts = ALL_FACTS.filter(
@@ -555,13 +598,25 @@ describe('the "what I do not know" fact must not outlive the gap', () => {
       );
       if (contentFacts.length === 0) return; // nothing added yet — nothing to check
 
-      const text = gapFact()!.text.toLowerCase();
-      // Once real content exists the topic must be removed from the "no data"
-      // sentence. Update gap-runes-treasures-pantheon in the same commit that
-      // adds the facts.
+      // Check the LIST of unknown systems, not the whole fact.
+      //
+      // This used to be `text.includes('no data yet on') && text.includes(topic)`
+      // over the entire fact, which had both failure modes at once. It missed
+      // capital singular "Rune" sitting in the gap list (the live bug — the bot
+      // declined rune questions while holding 72 rune facts), and once the fact
+      // gained an explicit "THIS DOES NOT APPLY TO TREASURES" carve-out it
+      // started firing on that too. Reading only the enumerated list is precise
+      // in both directions.
+      const text = gapFact()!.text;
+      const listMatch = /no data yet on[^:.]*[:.]([^.]*)/i.exec(text);
+      expect(listMatch, `${GAP_KEY} must still enumerate what it lacks data on`).not.toBeNull();
+      const unknownSystems = listMatch![1]!.toLowerCase();
+
+      const singular = topic.replace(/s$/, '');
+      const mentioned = new RegExp(`\\b${singular}s?\\b`, 'i').test(unknownSystems);
       expect(
-        text.includes(`no data yet on`) && text.includes(topic),
-        `${contentFacts.length} ${topic} fact(s) exist but ${GAP_KEY} still says the bot has no ${topic} data. Update it in the same commit.`,
+        mentioned,
+        `${contentFacts.length} ${topic} fact(s) exist but ${GAP_KEY} still lists "${topic}" among the systems it has no data on ("${unknownSystems.trim()}"). Update it in the same commit.`,
       ).toBe(false);
     });
   }

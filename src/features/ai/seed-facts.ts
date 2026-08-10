@@ -1788,7 +1788,7 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'gap-runes-treasures-pantheon',
     category: 'general',
-    text: 'Tempest AI has no data yet on sigils, gear, emblems or the pantheon system in Wittle Defender. It knows they exist — Sigil, Gear, Rune, Emblem and Pantheon are buttons on every hero page — but nothing about their contents. Say so and invite /fact add rather than guessing. Treasure/rune coverage is a separate and partial story: see the Treasure facts and their coverage caveat.',
+    text: 'Tempest AI has no data yet on FOUR systems in Wittle Defender: sigils, gear, emblems and the pantheon. It knows they exist as buttons on every hero page but nothing about their contents, so for those four say so plainly and invite /fact add. THIS DOES NOT APPLY TO TREASURES, which members call runes: treasure/rune data IS held in detail — dozens of named treasures with full skill ladders — so never cite this fact to decline a rune or treasure question. If someone asks for rune help, answer from the treasure facts.',
   },
   {
     key: 'gap-meta-and-tier-lists',
@@ -2308,7 +2308,7 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'runes-coverage-caveat',
     category: 'runes',
-    text: 'IMPORTANT — Tempest AI\'s Treasure (rune) data is INCOMPLETE. Ice/Frost (12 treasures) and Wind (15, complete) were captured from one player\'s collection. Xenoscape (4) came from the Shop\'s reward-preview catalogue, so those are game data rather than that player\'s inventory. There is NO Fire data and NO Electro data at all — not partial, none — so any question about a Fire or Electro treasure must be answered with "not captured yet". If a treasure, or a particular hero\'s treasure, is not in these facts, say it has not been captured yet and invite /fact add — never say it does not exist in the game, and never invent tiers or numbers. The Treasure screen filters by the same five elements as heroes: Ice, Fire, Electro, Wind, Xenoscape.',
+    text: 'Tempest AI HAS substantial Treasure (rune) data and should answer rune questions from it — 31 named treasures with complete skill ladders, plus the carry rules, rarity ladder and both fusion paths. Coverage is uneven, though. Ice/Frost (12 treasures) and Wind (15, complete) were captured from one player\'s collection. Xenoscape (4) came from the Shop\'s reward-preview catalogue, so those are game data rather than that player\'s inventory. There is NO Fire data and NO Electro data at all — not partial, none — so any question about a Fire or Electro treasure must be answered with "not captured yet". If a treasure, or a particular hero\'s treasure, is not in these facts, say it has not been captured yet and invite /fact add — never say it does not exist in the game, and never invent tiers or numbers. The Treasure screen filters by the same five elements as heroes: Ice, Fire, Electro, Wind, Xenoscape.',
   },
   {
     key: 'runes-ice-roster',
