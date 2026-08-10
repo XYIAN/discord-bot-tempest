@@ -548,37 +548,6 @@ describe('the "what I do not know" fact must not outlive the gap', () => {
     expect(spineKeys()).toContain(GAP_KEY);
   });
 
-  it('the gap fact does not list Rune among the systems it lacks data on', () => {
-    // THE LIVE FAILURE. A member asked "I need rune help" and the bot replied
-    // "I currently don't have specific information on sigils, gear, emblems, or
-    // the rune systems" — while 72 rune facts, 62 of them named treasures, were
-    // in that very prompt.
-    //
-    // Retrieval was fine. The gap fact listed "Sigil, Gear, Rune, Emblem and
-    // Pantheon" and said "nothing about their contents... say so and invite
-    // /fact add". That is an INSTRUCTION, and an instruction beats scattered
-    // data every time — the fact/rule/code lesson, hitting us from the other
-    // direction: a stale rule actively suppressing good data.
-    //
-    // The original guard below only matched lowercase plural "runes", so
-    // capital singular "Rune" sailed through it. This checks the word in any
-    // form, because the model does not care about our casing.
-    const text = gapFact()!.text;
-    const runeMentions = [...text.matchAll(/\brunes?\b/gi)].map((m) => m.index ?? 0);
-    for (const at of runeMentions) {
-      // Every mention must be part of the carve-out, never part of the
-      // "no data" list. The carve-out is the clause that says treasures ARE
-      // covered; assert the sentence containing the mention is affirmative.
-      const sentenceStart = text.lastIndexOf('.', at) + 1;
-      const sentenceEnd = text.indexOf('.', at);
-      const sentence = text.slice(sentenceStart, sentenceEnd === -1 ? undefined : sentenceEnd);
-      expect(
-        sentence,
-        `"rune" appears in a sentence that reads as a gap: "${sentence.trim()}"`,
-      ).toMatch(/DOES NOT APPLY|IS held|answer from|never cite/i);
-    }
-  });
-
   it('NO fact anywhere describes runes as an uncaptured system', () => {
     // Fixing the gap fact was not enough — exweapon-frostwolf-king carried the
     // identical stale list ("Sigil, Gear, Rune, Emblem or Pantheon") and was
@@ -632,26 +601,31 @@ describe('the "what I do not know" fact must not outlive the gap', () => {
       );
       if (contentFacts.length === 0) return; // nothing added yet — nothing to check
 
-      // Check the LIST of unknown systems, not the whole fact.
+      // Judge each SENTENCE, not a fixed phrase.
       //
-      // This used to be `text.includes('no data yet on') && text.includes(topic)`
-      // over the entire fact, which had both failure modes at once. It missed
-      // capital singular "Rune" sitting in the gap list (the live bug — the bot
-      // declined rune questions while holding 72 rune facts), and once the fact
-      // gained an explicit "THIS DOES NOT APPLY TO TREASURES" carve-out it
-      // started firing on that too. Reading only the enumerated list is precise
-      // in both directions.
-      const text = gapFact()!.text;
-      const listMatch = /no data yet on[^:.]*[:.]([^.]*)/i.exec(text);
-      expect(listMatch, `${GAP_KEY} must still enumerate what it lacks data on`).not.toBeNull();
-      const unknownSystems = listMatch![1]!.toLowerCase();
-
+      // This began as `text.includes('no data yet on') && text.includes(topic)`
+      // over the whole fact, which failed both ways: it missed capital singular
+      // "Rune" inside the list (the live bug — the bot declined rune questions
+      // while holding 72 rune facts), then fired on the carve-out added to fix
+      // it. Rewriting it to parse a "no data yet on …:" list then broke again
+      // the moment the fact was rephrased without that exact wording.
+      //
+      // The property has nothing to do with phrasing: no SENTENCE may place
+      // this topic in an uncaptured context while facts about it exist.
+      const UNCAPTURED = /\b(no|without) (?:captured )?(?:data|contents)\b|\bnot captured\b|\buncaptured\b|\bnothing about\b|\bhas no data\b/i;
       const singular = topic.replace(/s$/, '');
-      const mentioned = new RegExp(`\\b${singular}s?\\b`, 'i').test(unknownSystems);
+      const topicRx = new RegExp(`\\b${singular}s?\\b`, 'i');
+
+      const badSentences = gapFact()!
+        .text.split(/(?<=[.!?])\s+/)
+        .filter((sentence) => UNCAPTURED.test(sentence) && topicRx.test(sentence))
+        // A sentence naming the topic as an EXCEPTION to the gap is fine.
+        .filter((sentence) => !/NOT uncovered|are captured|ARE captured|is captured/i.test(sentence));
+
       expect(
-        mentioned,
-        `${contentFacts.length} ${topic} fact(s) exist but ${GAP_KEY} still lists "${topic}" among the systems it has no data on ("${unknownSystems.trim()}"). Update it in the same commit.`,
-      ).toBe(false);
+        badSentences,
+        `${contentFacts.length} ${topic} fact(s) exist but ${GAP_KEY} still describes "${topic}" as uncaptured.`,
+      ).toEqual([]);
     });
   }
 });

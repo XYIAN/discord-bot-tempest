@@ -1788,7 +1788,7 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'gap-runes-treasures-pantheon',
     category: 'general',
-    text: 'Tempest AI has no data yet on the contents of FOUR hero-page screens in Wittle Defender: the Sigil, Gear, Emblem and Pantheon buttons. NOTE the word gear here means that BUTTON only — EX-Weapons are filed under a knowledge category also called gear and ARE captured in full, so never decline an EX-Weapon question on the strength of this fact. It knows they exist as buttons on every hero page but nothing about their contents, so for those four say so plainly and invite /fact add. THIS DOES NOT APPLY TO TREASURES, which members call runes: treasure/rune data IS held in detail — dozens of named treasures with full skill ladders — so never cite this fact to decline a rune or treasure question. If someone asks for rune help, answer from the treasure facts.',
+    text: 'Exactly four hero-page systems in Wittle Defender have no captured contents: the Sigil, Gear, Emblem and Pantheon buttons. Two things are commonly confused with those four and are NOT uncovered. Treasures, which members call runes, are captured in detail — dozens of named treasures with their full skill ladders. EX-Weapons are captured for every Mythic and Sublime hero, and are filed under a knowledge category confusingly also named gear. So \'gear\' is uncaptured only as the name of that one hero-page button, never as the category heading.',
   },
   {
     key: 'gap-meta-and-tier-lists',
