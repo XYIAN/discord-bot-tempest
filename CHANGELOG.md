@@ -4,6 +4,29 @@ All notable changes to Tempest Bot. The deploy pipeline posts the section
 matching the current package.json version to #changelog automatically —
 if a version has no section here, the git commit message is posted instead.
 
+## [0.6.4] - 2026-08-10
+
+### "IM NEW WHAT SHOULD I BUILD" was being read as "Ice Mage"
+
+A full audit of the knowledge base — 38 agents, every finding independently checked — turned up 13 answer-breaking problems. These are the two worst.
+
+**The abbreviation resolver was firing on ordinary words.** It states its answer at the *top* of the prompt as established fact, so when it is wrong it is loudly wrong:
+
+- `IM NEW WHAT SHOULD I BUILD` → *"IM = Ice Mage"*
+- `PC or laptop?` → *"PC = Polar Captain"*
+
+The first is the single most common thing a new member says. Two fixes: a SHOUTED message now resolves nothing at all — when everything is capitalised, capitalisation tells you nothing — and words like IM and PC are blocked outright. Same trade as High Priest: Ice Mage and Polar Captain can no longer be abbreviated, and anyone who means them can type the name.
+
+**It also refused questions it had already been given the answer to.** `FL (frost lich) any good?` triggered *"you MUST ask which hero is meant"* — even though the member spelled it out in brackets. A spelled-out candidate now settles it. Naming *both* candidates still asks, correctly.
+
+### The hero count was wrong in a prompt that listed the right one
+
+`roster-size-by-rarity` claimed **42 heroes, 2 Sublime**. The bot holds 45, and the element roster — which is in every single prompt — lists 45 by name, ending "XENOSCAPE (5)". So "how many heroes are there?" answered 42 from a prompt containing 45.
+
+It drifted because Void Witch, Peacekeeper and Elemental Invoker were added later and their entries never stated a rarity, so they could not be counted. All three now say Sublime, the tally reads 45, and it is scoped honestly to *what has been captured* rather than implying it is every hero in the game.
+
+The element roster had a test comparing it to reality; this one didn't, which is exactly why it rotted. Now it does — verified by reverting the number.
+
 ## [0.6.3] - 2026-08-10
 
 ### The "what I don't know" fact now carries its weight as data, not as orders

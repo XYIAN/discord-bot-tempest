@@ -59,7 +59,7 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'roster-size-by-rarity',
     category: 'heroes',
-    text: 'Wittle Defender heroes are grouped by rarity: Sublime (the top tier), then Mythic, Legendary, Epic and Common. As captured from the Hero Gallery there are 42 heroes total — 2 Sublime, 24 Mythic, 8 Legendary, 4 Epic and 4 Common.',
+    text: 'Wittle Defender heroes are grouped by rarity: Sublime (the top tier, also called Xenoscape), then Mythic, Legendary, Epic and Common. Tempest AI holds facts on 45 heroes — 5 Sublime, 24 Mythic, 8 Legendary, 4 Epic and 4 Common. That is what has been CAPTURED, not a claim about every hero in the game: the top rarities are known to be incomplete.',
   },
   {
     key: 'roster-coverage-caveat',
@@ -1975,17 +1975,17 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'hero-void-witch-identity',
     category: 'heroes',
-    text: 'Void Witch (character name Celine) is a Xenoscape-element Mage in Wittle Defender and the Lineup Core of Habby\'s Top Xenoscape Lineup. She also appears in the Wind Advanced Lineup, where the card credits her with providing a Mage DMG Bonus for Sword Saint. Her full skill kit has not been captured, but two of her abilities are known from her treasure Phase Anchor: Piercing Sight, which she summons, and Planar Rift, a continuous area-damage field. How she casts them, and the rest of her kit, is still unknown.',
+    text: 'Void Witch (character name Celine) is a Sublime-rarity, Xenoscape-element Mage in Wittle Defender and the Lineup Core of Habby\'s Top Xenoscape Lineup. She also appears in the Wind Advanced Lineup, where the card credits her with providing a Mage DMG Bonus for Sword Saint. Her full skill kit has not been captured, but two of her abilities are known from her treasure Phase Anchor: Piercing Sight, which she summons, and Planar Rift, a continuous area-damage field. How she casts them, and the rest of her kit, is still unknown.',
   },
   {
     key: 'hero-peacekeeper-identity',
     category: 'heroes',
-    text: 'Peacekeeper (character name Karl) is a Xenoscape-element Fighter in Wittle Defender who appears in Habby\'s Top Xenoscape Lineup, where the card credits him with sharing DMG and providing tons of shields. His skill kit has not been captured, so nothing else about his abilities is known yet.',
+    text: 'Peacekeeper (character name Karl) is a Sublime-rarity, Xenoscape-element Fighter in Wittle Defender who appears in Habby\'s Top Xenoscape Lineup, where the card credits him with sharing DMG and providing tons of shields. His skill kit has not been captured, so nothing else about his abilities is known yet.',
   },
   {
     key: 'hero-elemental-invoker-identity',
     category: 'heroes',
-    text: 'Elemental Invoker (character name Omnis) is a Xenoscape-element Support in Wittle Defender who appears in Habby\'s Top Xenoscape Lineup, where the card credits it with damage amplifications and powerful mechanisms across all dimensions. Its skill kit has not been captured, so nothing else about its abilities is known yet.',
+    text: 'Elemental Invoker (character name Omnis) is a Sublime-rarity, Xenoscape-element Support in Wittle Defender who appears in Habby\'s Top Xenoscape Lineup, where the card credits it with damage amplifications and powerful mechanisms across all dimensions. Its skill kit has not been captured, so nothing else about its abilities is known yet.',
   },
 
   // ── Hero level mechanic (Kyle) ──────────────────────────────────────────

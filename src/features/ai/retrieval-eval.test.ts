@@ -630,6 +630,40 @@ describe('the "what I do not know" fact must not outlive the gap', () => {
   }
 });
 
+describe('roster-size-by-rarity must agree with the identity facts', () => {
+  // It said "42 heroes total — 2 Sublime" while roster-by-element, which is in
+  // the SPINE and therefore in EVERY prompt, enumerated 45 names ending
+  // "XENOSCAPE (5)". A member asking "how many heroes are there" got 42 from a
+  // prompt that listed 45.
+  //
+  // It drifted silently because roster-by-element HAS a guard like this one and
+  // this fact did not. Exactly the "summary facts rot" lesson in CLAUDE.md:
+  // every summary needs something mechanical comparing it to what it summarises.
+  const identities = () => ALL_FACTS.filter((f) => /^hero-.*-identity$/.test(f.seedKey ?? ''));
+  const summary = () => ALL_FACTS.find((f) => f.seedKey === 'roster-size-by-rarity')!.text;
+
+  it('the total matches the number of hero identity facts', () => {
+    expect(summary()).toContain(`${identities().length} heroes`);
+  });
+
+  it('every rarity sub-count matches, and every hero states one', () => {
+    const RARITIES = ['Sublime', 'Mythic', 'Legendary', 'Epic', 'Common'] as const;
+    const unstated: string[] = [];
+    const counts: Record<string, number> = {};
+    for (const f of identities()) {
+      const found = RARITIES.filter((r) => new RegExp(`\\b${r}\\b`).test(f.text));
+      // A hero whose rarity is not stated cannot be counted, which is how three
+      // Sublime heroes went missing from the tally in the first place.
+      if (found.length === 0) unstated.push(f.seedKey!);
+      else counts[found[0]!] = (counts[found[0]!] ?? 0) + 1;
+    }
+    expect(unstated, 'every identity fact must state a rarity so the tally is countable').toEqual([]);
+    for (const [rarity, n] of Object.entries(counts)) {
+      expect(summary(), `${rarity} count`).toContain(`${n} ${rarity}`);
+    }
+  });
+});
+
 describe('roster-by-element — one lookup instead of 45', () => {
   // The bot listed Seraph (Electric) under a "Fire Team" heading for a
   // beginner, unflagged, because verifying an element meant consulting 45

@@ -37,6 +37,39 @@ const GAME_TERMS = new Set([
   'OP', 'GG', 'TY', 'AFK', 'IMO', 'IDK', 'F2P', 'P2P', 'ETA', 'FYI', 'TBH',
 ]);
 
+/**
+ * Ordinary English words that collide with hero initials.
+ *
+ * Found by an audit running the resolver over realistic member messages. Two
+ * live false positives, both stating the wrong hero AS FACT at the top of the
+ * prompt:
+ *
+ *   "IM NEW WHAT SHOULD I BUILD"  ->  "IM = Ice Mage"
+ *   "PC or laptop?"               ->  "PC = Polar Captain"
+ *
+ * The first is the single most common question a new member asks, which makes
+ * it worse than the HP trap this module already guards against. Same trade as
+ * High Priest: Ice Mage and Polar Captain can no longer be abbreviated, and
+ * anyone who means them can type the name.
+ */
+const ENGLISH_WORDS = new Set([
+  'IM', 'PC', 'AM', 'IS', 'IT', 'IN', 'ON', 'OK', 'SO', 'NO', 'MY', 'BE',
+  'DO', 'GO', 'UP', 'WE', 'HE', 'AT', 'TO', 'OF', 'OR', 'IF', 'AN', 'AS',
+  'BY', 'ME', 'US', 'ALL', 'AND', 'BUT', 'FOR', 'NOT', 'THE', 'YOU', 'WHO',
+  'HOW', 'WHY', 'CAN', 'GET', 'NEW', 'ONE', 'TWO', 'ANY', 'OUT', 'NOW',
+]);
+
+/**
+ * Does this message carry a usable capitalisation signal?
+ *
+ * ALL-CAPS messages are common ("IM NEW WHAT SHOULD I BUILD") and in them
+ * capitalisation means nothing — every word looks like an abbreviation. Only
+ * trust caps when the member is also using lowercase somewhere.
+ */
+function hasCaseSignal(text: string): boolean {
+  return /[a-z]/.test(text);
+}
+
 /** Initials for a hero slug: `starlight-weaver` → `SW`. */
 export function initialsFor(slug: string): string {
   return slug
@@ -99,18 +132,37 @@ export function resolveAbbreviations(
   const resolved: ResolvedAbbreviations['resolved'] = [];
   const ambiguous: ResolvedAbbreviations['ambiguous'] = [];
   const seen = new Set<string>();
+  const source = String(text ?? '');
 
-  for (const match of String(text ?? '').matchAll(/\b([A-Z]{2,3})\b/g)) {
+  // A SHOUTED message carries no capitalisation signal, so every word in it
+  // looks like an abbreviation. Resolving there is guessing.
+  if (!hasCaseSignal(source)) return { resolved, ambiguous };
+
+  const squashed = source.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  for (const match of source.matchAll(/\b([A-Z]{2,3})\b/g)) {
     const abbr = match[1]!;
-    if (seen.has(abbr) || GAME_TERMS.has(abbr)) continue;
+    if (seen.has(abbr) || GAME_TERMS.has(abbr) || ENGLISH_WORDS.has(abbr)) continue;
     seen.add(abbr);
+
     const hero = index.unique.get(abbr);
     if (hero) {
       resolved.push({ abbr, hero: displayName(hero) });
       continue;
     }
+
     const options = index.ambiguous.get(abbr);
-    if (options) ambiguous.push({ abbr, options: options.map(displayName) });
+    if (!options) continue;
+
+    // If the member already spelled one candidate out — "FL (frost lich) any
+    // good?" — there is nothing to ask about. Forcing the question anyway made
+    // the bot refuse to answer a question it had been handed the answer to.
+    const spelledOut = options.filter((slug) => squashed.includes(slug.replace(/-/g, '')));
+    if (spelledOut.length === 1) {
+      resolved.push({ abbr, hero: displayName(spelledOut[0]!) });
+      continue;
+    }
+    ambiguous.push({ abbr, options: options.map(displayName) });
   }
   return { resolved, ambiguous };
 }

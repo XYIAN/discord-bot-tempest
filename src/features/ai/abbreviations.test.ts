@@ -144,3 +144,50 @@ describe('game vocabulary is never a hero (the HP trap)', () => {
     expect(r.resolved.map((x) => x.abbr).sort()).toEqual(['BA', 'SW']);
   });
 });
+
+describe('false positives — the audit findings', () => {
+  const idx = buildAbbreviationIndex([...ROSTER, 'ice-mage', 'polar-captain', 'high-priest']);
+
+  it('a SHOUTED message resolves nothing — caps carry no signal there', () => {
+    // "IM NEW WHAT SHOULD I BUILD" produced "IM = Ice Mage" at the TOP of the
+    // prompt, stated as fact. That is the most common question a new member
+    // asks, which makes it worse than the HP trap this module already guards.
+    expect(resolveAbbreviations('IM NEW WHAT SHOULD I BUILD', idx).resolved).toEqual([]);
+    expect(resolveAbbreviations('WHO IS THE BEST HERO', idx).resolved).toEqual([]);
+    expect(resolveAbbreviations('CAN ANY ONE HELP ME', idx).resolved).toEqual([]);
+  });
+
+  it('ordinary English words are never heroes, even in a normal sentence', () => {
+    expect(resolveAbbreviations('PC or laptop?', idx).resolved).toEqual([]);
+    expect(resolveAbbreviations('IM new here, any tips?', idx).resolved).toEqual([]);
+  });
+
+  it('but a real abbreviation in a mixed-case message still resolves', () => {
+    // The guard must not disarm the feature.
+    expect(resolveAbbreviations('is SW good?', idx).resolved).toEqual([
+      { abbr: 'SW', hero: 'Starlight Weaver' },
+    ]);
+    expect(resolveAbbreviations('SW or BA for my team', idx).resolved.map((x) => x.abbr).sort())
+      .toEqual(['BA', 'SW']);
+  });
+
+  it('a spelled-out candidate settles an ambiguous abbreviation', () => {
+    // "FL (frost lich) any good?" forced "you MUST ask which hero is meant" —
+    // refusing to answer a question the member had already disambiguated.
+    const r = resolveAbbreviations('FL (frost lich) any good?', idx);
+    expect(r.ambiguous).toEqual([]);
+    expect(r.resolved).toEqual([{ abbr: 'FL', hero: 'Frost Lich' }]);
+  });
+
+  it('a genuinely ambiguous FL still asks', () => {
+    const r = resolveAbbreviations('what about FL', idx);
+    expect(r.resolved).toEqual([]);
+    expect(r.ambiguous[0]?.options.sort()).toEqual(['Fabled Lyra', 'Frost Lich']);
+  });
+
+  it('naming BOTH candidates still asks rather than picking', () => {
+    const r = resolveAbbreviations('FL — frost lich or fabled lyra?', idx);
+    expect(r.resolved).toEqual([]);
+    expect(r.ambiguous).toHaveLength(1);
+  });
+});
