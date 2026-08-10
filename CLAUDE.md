@@ -25,6 +25,12 @@ Discord hub bot for the **Tempest** guild in **Wittle Defender** (Habby). TypeSc
 - The AI feature needs `ANTHROPIC_API_KEY` (preferred, claude-opus-5) or `OPENAI_API_KEY` (fallback, gpt-4o-mini); with neither it disables itself cleanly.
 - The **weekly** memory-sync job (Sat 09:00 PT, an hour before the sync report) files LLM-extracted facts as **pending**; they only join the prompt after `/fact approve`. It was nightly — at this guild's volume that spent an LLM call most days on a handful of questions.
 - `.env` is local only. Railway needs: DISCORD_TOKEN, DISCORD_CLIENT_ID, GUILD_ID, OWNER_ID, ANTHROPIC_API_KEY, DATA_DIR (pointing at a mounted volume).
+- **Retrieval tests do not check answers.** Every test asks whether a fact is
+  retrieved; none asks what the bot says. That shipped a real failure — the bot
+  declined a rune question while holding 72 rune facts, because a stale spine
+  instruction outranked them. Before shipping a knowledge or prompt change run
+  `ANTHROPIC_API_KEY=... npx tsx src/scripts/answer-check.ts`, which asks the
+  real model and asserts on the answer.
 - **The retrieval corpus is now OVER the prompt budget**, so `selectRelevantFacts` runs on every answer. Adding facts no longer just adds — it changes what gets selected. `npx tsx src/scripts/retrieval-report.ts "a question"` shows what a question actually retrieves.
 
 ## Lessons that cost us (v0.6.0 debugging)

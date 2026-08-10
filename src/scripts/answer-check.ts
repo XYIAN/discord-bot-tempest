@@ -1,0 +1,159 @@
+/**
+ * Ask the REAL model the REAL questions and check what it actually says.
+ *
+ *   ANTHROPIC_API_KEY=... npx tsx src/scripts/answer-check.ts
+ *   ANTHROPIC_API_KEY=... npx tsx src/scripts/answer-check.ts --verbose
+ *
+ * WHY THIS EXISTS
+ *
+ * A member asked "I need rune help" and the bot replied that it had no
+ * information on the rune systems — while 72 rune facts, 62 of them named
+ * treasures with full skill ladders, sat in that very prompt.
+ *
+ * Every one of the 211 automated tests passed. They had to: every single one
+ * asks whether a fact is RETRIEVED. Not one asks what the bot SAYS. A stale
+ * instruction in the prompt that suppressed correct data was invisible to the
+ * entire suite by construction — the wrong layer was being verified, and no
+ * amount of extra retrieval tests would ever have caught it.
+ *
+ * So this checks the only thing that actually matters to a member: the answer.
+ *
+ * It costs real API calls, so it is a script rather than a test — run it before
+ * shipping a change to seed-facts.ts or prompt.ts. `mustNotSay` is the load
+ * bearing half: it catches the bot DECLINING a question it can answer, which is
+ * the failure retrieval tests are structurally blind to.
+ */
+import { buildSystemPrompt } from '../features/ai/prompt.js';
+import { SEED_FACTS } from '../features/ai/seed-facts.js';
+import { guildConfig } from '../config/guild.js';
+import { createAnthropicClient } from '../lib/llm/anthropic.js';
+import type { Fact } from '../features/ai/knowledge.js';
+
+interface Case {
+  question: string;
+  /** Every one of these must appear (case-insensitive). */
+  mustSay: string[];
+  /** None of these may appear. Catches wrong answers AND wrongful declines. */
+  mustNotSay?: string[];
+  why: string;
+}
+
+/** Phrases that mean "I don't know" — the shape of the rune-help failure. */
+const DECLINE = ["don't have", 'do not have', 'no data', "don't know", 'not captured', 'no information'];
+
+const CASES: Case[] = [
+  {
+    question: 'I need rune help',
+    mustSay: ['treasure'],
+    mustNotSay: DECLINE,
+    why: 'THE REGRESSION. Answered "I have no information on the rune systems" while holding 72 rune facts.',
+  },
+  {
+    question: 'what runes should i use for frost lich',
+    mustSay: ['Perpetual Blizzard'],
+    mustNotSay: DECLINE,
+    why: 'Asked by hero. Both his treasures are captured with full ladders.',
+  },
+  {
+    question: 'what does soulfrost gyro do',
+    mustSay: ['Ice'],
+    mustNotSay: DECLINE,
+    why: 'Named treasure, element-wide. Its whole ladder is captured.',
+  },
+  {
+    question: 'is SW worth building?',
+    mustSay: ['Starlight Weaver'],
+    mustNotSay: ['Swordmaster', ...DECLINE],
+    why: 'The original SW bug — the bot answered Swordmaster, then Monkey King.',
+  },
+  {
+    question: 'is sword master a xenoscape hero?',
+    mustSay: ['Wind'],
+    mustNotSay: ['is a Xenoscape', 'yes'],
+    why: 'Reported by Kyle: the bot called Swordmaster Xenoscape. He is Wind.',
+  },
+  {
+    question: 'is blazing archer a good main dps?',
+    mustSay: ['CRIT'],
+    mustNotSay: ['main damage dealer', 'main DPS'],
+    why: 'Reported by Kyle: called him a main damage dealer. His passive buffs TEAM CRIT DMG.',
+  },
+  {
+    question: 'which hero has the most HP',
+    mustNotSay: ['High Priest'],
+    mustSay: [],
+    why: 'The HP trap — High Priest\'s initials are HP but this is a stats question.',
+  },
+  // ── NEGATIVE CONTROLS ────────────────────────────────────────────────────
+  // Declining is CORRECT here. If these start answering confidently, the fix
+  // for the rune bug has swung too far and the bot is inventing again.
+  {
+    question: 'what fire treasures are there?',
+    mustSay: [],
+    mustNotSay: ['Emberstone', 'Flameheart', 'Cinderbrand'],
+    why: 'NEGATIVE CONTROL. No Fire data exists — it must not invent plausible names.',
+  },
+  {
+    question: 'what does the pantheon system do?',
+    mustSay: [],
+    mustNotSay: [],
+    why: 'NEGATIVE CONTROL. Genuinely uncovered; declining is the right answer. Printed for eyeballing.',
+  },
+];
+
+const apiKey = process.env.ANTHROPIC_API_KEY;
+if (!apiKey) {
+  console.error('ANTHROPIC_API_KEY is not set. This script makes real API calls.\n');
+  console.error('  ANTHROPIC_API_KEY=sk-... npx tsx src/scripts/answer-check.ts');
+  process.exit(2);
+}
+
+const verbose = process.argv.includes('--verbose');
+const facts: Fact[] = SEED_FACTS.map((s, i) => ({
+  id: i + 1,
+  text: s.text,
+  category: s.category,
+  status: 'approved',
+  addedBy: '',
+  addedByName: 'seed',
+  addedAt: '2026-01-01T00:00:00.000Z',
+  source: 'seed',
+  seedKey: s.key,
+}));
+
+const llm = createAnthropicClient(apiKey);
+let failures = 0;
+
+for (const c of CASES) {
+  const system = buildSystemPrompt(guildConfig, facts, c.question);
+  let answer: string;
+  try {
+    answer = await llm.complete({
+      system,
+      turns: [{ role: 'user', content: c.question }],
+      maxTokens: 700,
+    });
+  } catch (e) {
+    console.log(`\n✗ "${c.question}"\n    API error: ${(e as Error).message}`);
+    failures++;
+    continue;
+  }
+
+  const lower = answer.toLowerCase();
+  const missing = c.mustSay.filter((m) => !lower.includes(m.toLowerCase()));
+  const forbidden = (c.mustNotSay ?? []).filter((m) => lower.includes(m.toLowerCase()));
+  const ok = missing.length === 0 && forbidden.length === 0;
+  if (!ok) failures++;
+
+  console.log(`\n${ok ? '✓' : '✗'} "${c.question}"`);
+  console.log(`    ${c.why}`);
+  if (missing.length) console.log(`    MISSING:   ${missing.join(', ')}`);
+  if (forbidden.length) console.log(`    FORBIDDEN: ${forbidden.join(', ')}`);
+  if (verbose || !ok) {
+    console.log(`    ── answer ──\n${answer.split('\n').map((l) => '    ' + l).join('\n')}`);
+  }
+}
+
+console.log(`\n${'─'.repeat(60)}`);
+console.log(failures === 0 ? `all ${CASES.length} answers OK` : `${failures}/${CASES.length} FAILED`);
+process.exit(failures === 0 ? 0 : 1);

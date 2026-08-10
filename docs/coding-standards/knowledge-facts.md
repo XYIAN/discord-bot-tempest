@@ -85,6 +85,36 @@ prompt rule to look it up, and finally `abbreviations.ts` resolving them before
 the model sees the message. If the thing you need is a *lookup* or a *format*
 guarantee, go straight to code.
 
+## Retrieval tests are NOT enough — check the answer
+
+Every automated test in this repo asks whether a fact is **retrieved**. None
+asks what the bot **says**. That gap shipped a real failure: a member asked
+"I need rune help" and was told the bot had no rune data, while 72 rune facts —
+62 of them named treasures with full ladders — were in that exact prompt. All
+211 tests passed, and had to: they were verifying the wrong layer.
+
+The cause was a stale INSTRUCTION outranking correct data. `prompt.ts` carries a
+correct rule to decline when the facts do not cover something, and a spine fact
+still listed "Rune" among the systems it knew nothing about. An instruction
+beats scattered data every time, so the bot declined a question it could have
+answered in detail.
+
+**Before shipping a change to `seed-facts.ts` or `prompt.ts`, run:**
+
+```
+ANTHROPIC_API_KEY=... npx tsx src/scripts/answer-check.ts
+```
+
+It asks the real model the real questions and asserts on the answer. The
+`mustNotSay` half is the important one — it catches the bot DECLINING something
+it can answer, which retrieval tests are structurally blind to. It also carries
+negative controls (Fire treasures, the pantheon) so a fix for over-declining
+cannot swing into inventing.
+
+`retrieval-report.ts` answers "did the fact reach the prompt". `answer-check.ts`
+answers "did the member get the right answer". You need both, and only the
+second one is the thing you actually care about.
+
 ## Checklist
 
 - [ ] Every new hero has a `hero-<name>-identity` fact.
@@ -95,3 +125,8 @@ guarantee, go straight to code.
 - [ ] `npm run typecheck && npm test && npm run lint` all pass.
 - [ ] `npx tsx src/scripts/retrieval-report.ts "a question a member would ask"`
       shows the fact reaching the prompt.
+- [ ] `ANTHROPIC_API_KEY=... npx tsx src/scripts/answer-check.ts` passes — the
+      bot ANSWERS correctly, not merely retrieves correctly. Retrieval passing
+      while the answer is wrong is exactly how the rune-help bug shipped.
+- [ ] No fact claims ignorance of a topic another fact now covers. Check the
+      spine especially — those are in every prompt and outweigh everything.
