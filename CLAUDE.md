@@ -70,6 +70,23 @@ shapes generalise:
   "three of them" drifts the moment a fact is added. Prefer a mechanically
   checkable claim, and add a test that compares the summary to reality.
 
+## Inspecting the live bot — read text, don't drive the screen
+
+`docs/coding-standards/debugging.md` has the full rule. The short version:
+
+- `npx tsx src/scripts/read-channel.ts tempest-ai 40` prints recent messages as
+  text (uses DISCORD_TOKEN from `.env`). Use this to see how members are
+  actually being answered — NOT screenshots of the Discord app.
+- `OPENAI_API_KEY=... npx tsx src/scripts/answer-check.ts` asks the real model
+  the real questions and asserts on the ANSWER.
+- `gh api repos/XYIAN/discord-bot-tempest/deployments` for deploy status.
+
+**Screen/browser control has exactly two legitimate uses here:** iPhone
+Mirroring to capture game data (below), and driving Discord in the browser AS
+Kyle to send a test message from his account — the bot ignores its own messages,
+so that is the only way to test a real member-shaped message. Everything else —
+reading, checking, measuring — has a text path; find it or write it.
+
 ## Driving the game (iPhone Mirroring)
 
 Capture notes and method live in `docs/capture/treasures-runes.md`. Two hard rules:

@@ -4,6 +4,22 @@ All notable changes to Tempest Bot. The deploy pipeline posts the section
 matching the current package.json version to #changelog automatically —
 if a version has no section here, the git commit message is posted instead.
 
+## [0.6.5] - 2026-08-12
+
+### Levin Archangel is a universal ATK buffer, not an Electric-only pick
+
+A member asked whether she fitted their Wind team. The bot told them to swap her out because her Electro buffs wouldn't help — then, **one minute later**, listed her as #5 in "the current top Wind meta team". Both answers in the same conversation.
+
+Her facts recorded the **+8/16/24% Total ATK** but ended with "an anchor for an Electric comp", so the model read her as element-locked. Only half of her is: the Total ATK helps every deployed hero whatever their element, and it's the bigger reason to run her. The Electro RES shred is the part that needs an Electric team.
+
+Her entry now separates the two explicitly, and — like Blazing Archer before her — she has a fact stating her **job**: a universal ATK buffer, not a main damage dealer, and not something to drop from a Wind team for being Electric.
+
+### Reviewing conversations is now one command
+
+`npx tsx src/scripts/read-channel.ts tempest-ai 40` prints recent messages as text. Previously this was done by screenshotting the Discord app, which took a dozen round trips to read what this prints in one — and once typed into a half-written DM.
+
+`docs/coding-standards/debugging.md` records when screen control *is* right: iPhone Mirroring to capture game data, and driving Discord as Kyle to send a genuine test message. Everything else has a text path.
+
 ## [0.6.4] - 2026-08-10
 
 ### "IM NEW WHAT SHOULD I BUILD" was being read as "Ice Mage"

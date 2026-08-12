@@ -391,6 +391,11 @@ export const SEED_FACTS: SeedFact[] = [
     category: 'strategy',
   },
   {
+    key: 'hero-levin-archangel-role',
+    text: 'Levin Archangel is a universal ATK BUFFER, not a main damage dealer. Her team-wide +8/16/24% Total ATK applies to every deployed hero regardless of element, which makes her a good addition to almost any team including Wind, Ice and Xenoscape comps — she appears in Habby\'s own Top Wind Lineup for exactly this reason. Do NOT recommend dropping her from a non-Electric team on the grounds that she is an Electric hero: only her 15% Electro RES shred is element-locked, and the ATK buff, which is the bigger reason to run her, is not. Confirmed by the guild owner after the bot told a member to swap her out of a Wind team and then, a minute later, listed her in the top Wind meta team.',
+    category: 'heroes',
+  },
+  {
     key: 'hero-blazing-archer-role',
     text: 'Blazing Archer is a crit ENABLER, not the main damage dealer. His whole team contribution is Crit Power Aura (Team CRIT DMG up to +50%), and his Ascend line explicitly adds no new mechanics and no team effects - just his own fire rate twice and then his own CRIT Rate. Build the team so a real damage dealer benefits from his +50% Team CRIT DMG, and pair him with a CRIT Rate source such as Sword Saint, since rate and damage multiply. Confirmed by the guild owner after the bot repeatedly described him as a main DPS.',
     category: 'heroes',
@@ -1133,7 +1138,7 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'hero-levin-archangel-synergy',
     category: 'strategy',
-    text: 'Play Levin Archangel beside a high-level, high-ATK carry — her Main Skill damage scales with the level of the ally she blesses with [Unity Grace]. Her team-wide +8/16/24% Total ATK and her 15% enemy Electro DMG RES shred make her an anchor for an Electric comp.',
+    text: 'Play Levin Archangel beside a high-level, high-ATK carry — her Main Skill damage scales with the level of the ally she blesses with [Unity Grace]. Her two team buffs work differently and must not be lumped together: the +8/16/24% Total ATK is ELEMENT-AGNOSTIC and helps every deployed hero whatever their element, while the 15% enemy Electro DMG RES shred only pays off if the team actually deals Electro damage. So she is a strong pick in ANY comp for the Total ATK alone, and an especially strong one in an Electric comp where both halves land.',
   },
   {
     key: 'hero-levin-archangel-skins',
