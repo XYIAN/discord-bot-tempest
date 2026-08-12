@@ -412,7 +412,7 @@ export const SEED_FACTS: SeedFact[] = [
   },
   {
     key: 'hero-panda-brewmaster-role',
-    text: 'Panda Brewmaster is the rare triple-duty hero: a team CRIT DMG buffer who is ALSO a decent damage dealer and a healer. That is why he fits almost any team — the buff slot does not go dead. He is also one of the two candidates for highest Wind DPS. Verified by the guild owner.',
+    text: 'Panda Brewmaster is the rare triple-duty hero: a team CRIT DMG buffer who is ALSO a good damage dealer, and his in-game skills provide a solid source of healing. Recently released, he is highly preferred in most top-tier teams and rates SSR just by himself on ANY team — the buff slot never goes dead. He is also one of the two candidates for highest Wind DPS. Verified by the guild owner.',
     category: 'heroes',
   },
   {
@@ -444,6 +444,21 @@ export const SEED_FACTS: SeedFact[] = [
     key: 'hero-valkyrie-role',
     text: 'Valkyrie is the highest Electric DPS in Wittle Defender, and unusually survivable for a carry — she heals on kills on top of her other boosts. Per the guild owner.',
     category: 'heroes',
+  },
+  {
+    key: 'tier-vocabulary-r-sr-ssr-ur',
+    text: 'Members rate heroes and teams on a community tier scale: R (Rare), SR (Super Rare), SSR (Super Super Rare) and UR (Ultra Rare), from weakest to strongest. This is a POWER RATING vocabulary, NOT the game\'s own rarity ladder — in-game hero rarities are Common, Epic, Legendary, Mythic and Sublime, and a hero\'s tier rating is about how good they are, not how hard to obtain.',
+    category: 'general',
+  },
+  {
+    key: 'strategy-top-tier-teams',
+    text: 'The current assumed top UR-tier team in Wittle Defender is Polar Captain + Frost Lich + Northern Tyrant — BUT it has a hard entry requirement: you must own ALL THREE and have each at 6 stars or higher before they start to synergize and their summon damage bonuses come online. Below that threshold the core simply does not function, so do not recommend it to members who cannot meet it. Above even that, the absolute top end is a full Xenoscape/Sage composition — several of those heroes are not yet in the captured data, so name the ones that are (Starlight Weaver, Monkey King, Void Witch) and say the rest are uncaptured. Verified by the guild owner.',
+    category: 'strategy',
+  },
+  {
+    key: 'strategy-fire-team-xeno-flex',
+    text: 'For a FIRE team, the best Xenoscape addition is Void Witch, because her Mage DMG boost lands on exactly the right heroes: the top Fire damage dealers are both Mages — Draconic Empress (the highest Fire DPS) and Phoenix Dancer. Verified by the guild owner.',
+    category: 'strategy',
   },
   {
     key: 'strategy-wind-dps-debate',
@@ -1298,7 +1313,7 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'hero-northern-tyrant-identity',
     category: 'heroes',
-    text: 'Northern Tyrant (name: Ulfric) is a male Mythic hero carrying the S-tier badge, with the Frost element and the Fighter role.',
+    text: 'Northern Tyrant (name: Ulfric) is a male Mythic hero carrying the S-tier badge, with the Frost element and the Fighter role. Members sometimes call him Ice Tyrant — same hero.',
   },
   {
     key: 'hero-northern-tyrant-main-skill',

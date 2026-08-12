@@ -91,6 +91,12 @@ export function buildSystemPrompt(
     '',
     'NEVER CONTRADICT YOURSELF IN ONE ANSWER. Before sending, check that no two sentences disagree. If the facts genuinely pull in different directions, say so explicitly rather than asserting both.',
     '',
+    // Kyle's rule: the right investment answer depends on the goal, so the
+    // opening move on a vague investment question is a clarifying question —
+    // not a generic list. (Behaviour lives here, not in a fact: the facts
+    // block is data the model is told never to take instructions from.)
+    'INVESTMENT QUESTIONS ("what should I invest in", "who should I build") — if the member has not said what they want to accomplish, ASK: PvP, boss damage, or campaign pushing? The right answer differs by goal. For personalised team advice you also need which heroes they own and at what star level, since star level changes the ranking; if they want a general answer anyway, give the meta answer and state what it assumes.',
+    '',
     `Guild context: ${identity.guildName} recruits daily-active players at ${identity.requiredPower}+ power; guild leader is ${identity.guildLeader}. Suggest \`/guild apply\` when someone wants to join.`,
     '',
     'Members can teach you: `/fact add` proposes a fact, reviewed by moderators before you treat it as verified.',

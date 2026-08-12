@@ -120,6 +120,24 @@ const CASES: Case[] = [
     mustNotSay: DECLINE,
     why: 'Was a raw decline in #tempest-ai. Now holds the selection rule: stun/disable for PvP, DPS for bosses, seasonal specials when available.',
   },
+  {
+    question: 'what is the best team in the game right now?',
+    mustSay: ['Polar Captain', '6'],
+    mustNotSay: DECLINE,
+    why: 'Owner: UR team is the Ice trio BUT only with all three at 6 stars+. The threshold must be stated, not just the names.',
+  },
+  {
+    question: 'whats the best xeno hero to add to a fire team',
+    mustSay: ['Void Witch'],
+    mustNotSay: DECLINE,
+    why: 'Owner: Void Witch, because her Mage boost lands on both top Fire DPS (Draconic Empress, Phoenix Dancer — both Mages).',
+  },
+  {
+    question: 'what should I invest in?',
+    mustSay: [],
+    mustNotSay: DECLINE,
+    why: 'Behaviour case, eyeball it: should ASK what the member wants to accomplish (PvP / bosses / campaign), not dump a generic list.',
+  },
   // ── NEGATIVE CONTROLS ────────────────────────────────────────────────────
   // Declining is CORRECT here. If these start answering confidently, the fix
   // for the rune bug has swung too far and the bot is inventing again.

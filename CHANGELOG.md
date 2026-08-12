@@ -4,6 +4,22 @@ All notable changes to Tempest Bot. The deploy pipeline posts the section
 matching the current package.json version to #changelog automatically —
 if a version has no section here, the git commit message is posted instead.
 
+## [0.7.1] - 2026-08-12
+
+### "What should I invest in?" now starts with a question back
+
+The right investment answer depends on the goal, so the bot now asks — PvP, boss damage, or campaign pushing? — plus your roster and star levels for anything personalised. Verified live: *"To give you the best advice, I need to know your goal…"*
+
+### The tier vocabulary members actually use
+
+**R / SR / SSR / UR** (Rare → Ultra Rare) is now understood as the community *power rating* it is — explicitly distinct from the in-game rarity ladder, so "is Panda SSR?" can't get confused with how hard he is to obtain.
+
+**The current assumed top UR team:** Polar Captain + Frost Lich + Northern Tyrant — with the hard entry requirement stated every time: **all three owned, each at 6★+**, or the summon synergy simply doesn't come online. Above even that sits a full Xenoscape/Sage comp, several of whom are still to be captured. Verified live: the bot names the trio *and* the threshold, then offers to personalise.
+
+**Also:** Panda updated — recently released, SSR by himself on any team, preferred in most top-tier comps. For Fire teams, the best Xeno flex is **Void Witch**: her Mage boost lands on both top Fire DPS, Draconic Empress and Phoenix Dancer, who are both Mages (cross-checked against their identity facts). And "Ice Tyrant" is now recorded as what members call Northern Tyrant.
+
+All 16 answer-check cases pass against gpt-4o-mini.
+
 ## [0.7.0] - 2026-08-12
 
 ### The guild owner's team-building knowledge, written in properly
