@@ -378,7 +378,7 @@ export const SEED_FACTS: SeedFact[] = [
     // team; a member had to catch it. Every hero's element is recorded, so this
     // was a discipline failure rather than a data gap.
     key: 'strategy-element-team-discipline',
-    text: 'When asked for an element team (a Wind team, a Fire team and so on), every hero named must actually BE that element - check each hero\'s identity fact before listing them. A hero whose kit buffs an element is not necessarily of that element: Blazing Archer buffs team CRIT DMG and is Fire, Cheffy heals and is Fire, so neither belongs in a Wind team. If an off-element hero is worth including anyway, say plainly that they are off-element and why they still earn the slot.',
+    text: 'When asked for an element team, every hero LISTED AS that element must actually be it — check identity facts, and label off-element picks as off-element. But element rarely LOCKS a hero to a team: Wittle Defender team-building is about synergy between bonuses, not element purity. Team-wide buffs that name no element — Total ATK, CRIT Rate, CRIT DMG, team HP, healing, EX-Weapon energy — work in ANY team regardless of the buffer\'s own element. Only lines that name an element (Wind DMG +15%, Electro RES shred) require a matching team. So judge a support by WHAT ITS BONUSES SAY, never by the hero\'s element: Levin Archangel (Electric) earns a Wind slot for her element-agnostic Total ATK, while Northern Tyrant and Frost Lich genuinely stay in Ice because their kits multiply summons that only Polar Captain provides.',
     category: 'strategy',
   },
   {
@@ -391,13 +391,83 @@ export const SEED_FACTS: SeedFact[] = [
     category: 'strategy',
   },
   {
+    key: 'hero-polar-captain-role',
+    text: 'Polar Captain is the MAIN DPS of the Ice summon core and a PvP must-have in many teams. His Tide constantly summons tentacles (squid/octopus style) right next to enemies, and properly boosted and levelled those tentacles deal major damage. Northern Tyrant and Frost Lich multiply summon damage, so his output is what their whole kits amplify — verified by the guild owner.',
+    category: 'heroes',
+  },
+  {
+    key: 'hero-northern-tyrant-role',
+    text: 'Northern Tyrant is a summon MULTIPLIER, not a source: his kit scales the damage of allied summons. There is no point adding him to a team without Polar Captain, whose tentacles are the summons he exists to amplify. He and Frost Lich are among the few heroes genuinely locked to their own element team — verified by the guild owner.',
+    category: 'heroes',
+  },
+  {
+    key: 'hero-frost-lich-role',
+    text: 'Frost Lich is a summon MULTIPLIER and support for the Ice summon core: his passives raise allied summon damage and he adds Frost Wyverns. Like Northern Tyrant, there is no point running him outside the Ice core without Polar Captain — the summons he amplifies come from Polar Captain\'s Tide. Verified by the guild owner.',
+    category: 'heroes',
+  },
+  {
+    key: 'hero-swordmaster-role',
+    text: 'Swordmaster is widely considered the most skippable Mythic to invest in — never a long-term focus. BUT he is genuinely useful early game and for free-to-play accounts: his team DEF aura and guaranteed-crit opener carry weak rosters before better options are built. Recommend him to new and F2P players; steer invested players away from funnelling resources into him. Verified by the guild owner.',
+    category: 'heroes',
+  },
+  {
+    key: 'hero-panda-brewmaster-role',
+    text: 'Panda Brewmaster is the rare triple-duty hero: a team CRIT DMG buffer who is ALSO a decent damage dealer and a healer. That is why he fits almost any team — the buff slot does not go dead. He is also one of the two candidates for highest Wind DPS. Verified by the guild owner.',
+    category: 'heroes',
+  },
+  {
+    key: 'hero-fabled-lyra-role',
+    text: 'Fabled Lyra is a solid damage booster early game with some healing, and a good substitute support in almost ANY team mid-game. Late game she shines specifically in Wind teams, because her final team damage line is Wind-only (+15% team Wind DMG). The one place not to slot her off-element is end-game pushing, where top synergy is required. Verified by the guild owner.',
+    category: 'heroes',
+  },
+  {
+    key: 'hero-starlight-weaver-role',
+    text: 'Starlight Weaver is considered one of the very best heroes BUT only when fully invested — high level and EX-Weapon 50+. Her value is boosting OTHER heroes\' EX-Weapons so they trigger more often and hit harder; at low investment she is underwhelming. Fully built on the Ice summon core (Polar Captain, Frost Lich, Northern Tyrant) she turns it into constant tentacle spam. For immediate Xenoscape value without that investment, Monkey King is the pick instead. Verified by the guild owner.',
+    category: 'heroes',
+  },
+  {
+    key: 'hero-monkey-king-role',
+    text: 'Monkey King is one of the best Xenoscape heroes alongside Starlight Weaver, and unlike her he is useful from star 0: high damage and innate dodge right out of the box. He shines in PvP and makes a difference immediately, where Starlight Weaver needs full investment before she pays off. Verified by the guild owner.',
+    category: 'heroes',
+  },
+  {
+    key: 'hero-phoenix-dancer-role',
+    text: 'Phoenix Dancer is a high-damage-output hero who should be run WITH Fire teams almost always. Verified by the guild owner.',
+    category: 'heroes',
+  },
+  {
+    key: 'hero-draconic-empress-role',
+    text: 'Draconic Empress is the highest Fire DPS in Wittle Defender, per the guild owner. Phoenix Dancer also deals high damage, but the top Fire damage slot belongs to Draconic Empress.',
+    category: 'heroes',
+  },
+  {
+    key: 'hero-valkyrie-role',
+    text: 'Valkyrie is the highest Electric DPS in Wittle Defender, and unusually survivable for a carry — she heals on kills on top of her other boosts. Per the guild owner.',
+    category: 'heroes',
+  },
+  {
+    key: 'strategy-wind-dps-debate',
+    text: 'The highest Wind DPS in Wittle Defender is genuinely debated: it is between Windborne Ranger and Panda Brewmaster, and most players believe it is Windborne Ranger. State it as a debate with that lean, not as settled.',
+    category: 'strategy',
+  },
+  {
+    key: 'strategy-f2p-supports',
+    text: 'For free-to-play and low-spend accounts, STAR LEVEL usually beats hero tier: a 6-star Seraph is better than a 2-star Cheffy. Seraph is the classic F2P support — an Electric Legendary who heals while dealing damage and is easy to acquire, so she is often the only healer a new account can actually star up. Verified by the guild owner.',
+    category: 'strategy',
+  },
+  {
+    key: 'strategy-team-building-method',
+    text: 'How team-building works in Wittle Defender: pick ONE main DPS, then surround them with supports — and the support core is fairly cookie-cutter (a healer, a CRIT DMG or ATK buffer, element amplifiers where they match) while the DPS is what changes. A personalised recommendation depends on which heroes the member owns AND their star levels, because star level changes the ranking; without that information, give the general meta answer and say what it assumes. Verified by the guild owner.',
+    category: 'strategy',
+  },
+  {
     key: 'hero-levin-archangel-role',
     text: 'Levin Archangel is a universal ATK BUFFER, not a main damage dealer. Her team-wide +8/16/24% Total ATK applies to every deployed hero regardless of element, which makes her a good addition to almost any team including Wind, Ice and Xenoscape comps — she appears in Habby\'s own Top Wind Lineup for exactly this reason. Do NOT recommend dropping her from a non-Electric team on the grounds that she is an Electric hero: only her 15% Electro RES shred is element-locked, and the ATK buff, which is the bigger reason to run her, is not. Confirmed by the guild owner after the bot told a member to swap her out of a Wind team and then, a minute later, listed her in the top Wind meta team.',
     category: 'heroes',
   },
   {
     key: 'hero-blazing-archer-role',
-    text: 'Blazing Archer is a crit ENABLER, not the main damage dealer. His whole team contribution is Crit Power Aura (Team CRIT DMG up to +50%), and his Ascend line explicitly adds no new mechanics and no team effects - just his own fire rate twice and then his own CRIT Rate. Build the team so a real damage dealer benefits from his +50% Team CRIT DMG, and pair him with a CRIT Rate source such as Sword Saint, since rate and damage multiply. Confirmed by the guild owner after the bot repeatedly described him as a main DPS.',
+    text: 'Blazing Archer is a crit ENABLER, not the main damage dealer. His whole team contribution is Crit Power Aura (Team CRIT DMG up to +50%), and his Ascend line explicitly adds no new mechanics and no team effects - just his own fire rate twice and then his own CRIT Rate. Build the team so a real damage dealer benefits from his +50% Team CRIT DMG, and pair him with a CRIT Rate source such as Sword Saint, since rate and damage multiply. The guild owner\'s overall verdict: one of the WEAKEST Mythics — his personal damage is poor, he is only viable early game, and the team CRIT DMG from his star bonus is the only reason to give him a slot at all.',
     category: 'heroes',
   },
   {
@@ -1793,12 +1863,12 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'gap-runes-treasures-pantheon',
     category: 'general',
-    text: 'Exactly four hero-page systems in Wittle Defender have no captured contents: the Sigil, Gear, Emblem and Pantheon buttons. Two things are commonly confused with those four and are NOT uncovered. Treasures, which members call runes, are captured in detail — dozens of named treasures with their full skill ladders. EX-Weapons are captured for every Mythic and Sublime hero, and are filed under a knowledge category confusingly also named gear. So \'gear\' is uncaptured only as the name of that one hero-page button, never as the category heading.',
+    text: 'Exactly three hero-page systems in Wittle Defender have no captured contents: the Gear, Emblem and Pantheon buttons. Things commonly confused with those three and NOT uncovered: treasures, which members call runes, are captured in detail with dozens of named treasures and full skill ladders; EX-Weapons are captured for every Mythic and Sublime hero and are filed under a knowledge category confusingly also named gear, so \'gear\' is uncaptured only as the name of that one hero-page button; and sigils now have basic coverage — the Array system they form is described in the sigil facts, though individual sigil names and numbers are still uncaptured.',
   },
   {
     key: 'gap-meta-and-tier-lists',
     category: 'general',
-    text: 'Tempest AI has no data on the current competitive meta, patch notes, or any official tier list for Wittle Defender. It can compare heroes using their captured skills and team buffs, but it should not claim to know what is strongest in the current patch.',
+    text: 'Wittle Defender has no official Habby tier list, and Tempest AI has no patch notes, so claims about the current patch are off limits. What it DOES hold are hero evaluations verified by the guild owner — which heroes are considered top DPS per element, which are early-game-only, which need heavy investment — and those may be stated plainly as the community assessments they are.',
   },
 
   // ── Habby's official Recommended lineups (in-game team comps) ──
@@ -2245,6 +2315,25 @@ export const SEED_FACTS: SeedFact[] = [
     key: 'exweapon-demon-spawn',
     category: 'gear',
     text: 'Demon Spawn (Zain) wields the EX-Weapon [Fiery Executioner], which teaches Hell Void Slash: every 20s, consecutive Hell Void Slashes. It is a pure damage ladder with no mechanic nodes - [+30] adds 5 attacks to the multi-hit flurry its ladder calls Hell Severance and [+40] gives that flurry bonus damage per hit. Its damage scales with combat level rather than hero level.',
+  },
+
+  // ── Animarchs and the Array (sigils) — owner-provided basics ────────────
+  // From the guild owner, 2026-08-12. Screen-by-screen capture still to come;
+  // these are the selection principles members ask about most.
+  {
+    key: 'animarch-choosing',
+    text: 'Choosing an Animarch in Wittle Defender: any Animarch with a STUN or DISABLE is ideal for PvP, and anything with a DPS bonus is ideal for boss battles. Seasonal special Animarchs have more skills and higher boosts than the standard ones, and are clearly the choice whenever one is available. Individual Animarchs have not been captured yet — give this selection rule rather than guessing at specific names or numbers.',
+    category: 'general',
+  },
+  {
+    key: 'sigils-array-overview',
+    text: 'The ARRAY in Wittle Defender is four sigils arranged around the characters in most game modes including PvP. The array TAKES DAMAGE in place of the characters, slightly boosts attack, and can be levelled up. Once depleted it recharges after a period of inactivity, and some sigils/relics speed that recharge. Verified by the guild owner; screen-by-screen details not captured yet.',
+    category: 'gear',
+  },
+  {
+    key: 'sigils-acquisition',
+    text: 'Sigils in Wittle Defender are similar to relics: they are drawn (gacha-style), come in different rarities, and are equipped to grant bonuses to the Array. Individual sigil names, rarities and numbers have not been captured yet — say so rather than inventing them.',
+    category: 'gear',
   },
 
   // ── Treasures (runes) — system ──────────────────────────────────────────

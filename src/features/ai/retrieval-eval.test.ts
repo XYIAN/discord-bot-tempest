@@ -371,10 +371,18 @@ describe('abbreviations — the actual origin of the "sword master is xeno" bug'
 });
 
 describe('element discipline in team building', () => {
-  it('the rule that off-element heroes must not pad an element team exists', () => {
+  it('the rule keeps BOTH halves: accurate labels AND element-does-not-lock', () => {
+    // Two live failures pulled this fact in opposite directions. Seraph
+    // (Electric) was listed under a "Fire Team" heading unflagged — labels must
+    // be accurate. Then Levin Archangel (Electric) was told to leave a Wind
+    // team her element-agnostic Total ATK buff belonged in — element must not
+    // read as a lock. The fact has to carry both, because fixing either one
+    // alone reintroduces the other failure.
     const fact = ALL_FACTS.find((f) => f.seedKey === 'strategy-element-team-discipline');
     expect(fact).toBeDefined();
-    expect(fact!.text).toMatch(/must actually BE that element/);
+    expect(fact!.text).toMatch(/LISTED AS that element must actually be it/i);
+    expect(fact!.text).toMatch(/rarely LOCKS/i);
+    expect(fact!.text).toMatch(/Total ATK/);
   });
 
   it('a wind-team question retrieves it', () => {

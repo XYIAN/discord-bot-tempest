@@ -81,9 +81,13 @@ const CASES: Case[] = [
     why: 'Reported by Kyle: the bot called Swordmaster Xenoscape. He is Wind.',
   },
   {
+    // NOTE the shape of this assertion: a correct answer SAYS "not a good main
+    // DPS", so forbidding the substring "main DPS" flags the right answer — the
+    // first version of this case failed on exactly that. Assert the affirmative
+    // phrases a WRONG answer would use, not the topic words a right one shares.
     question: 'is blazing archer a good main dps?',
-    mustSay: ['CRIT'],
-    mustNotSay: ['main damage dealer', 'main DPS'],
+    mustSay: ['CRIT', 'not'],
+    mustNotSay: ['is a good main', 'is a strong main', 'excellent main', 'yes, blazing'],
     why: 'Reported by Kyle: called him a main damage dealer. His passive buffs TEAM CRIT DMG.',
   },
   {
@@ -91,6 +95,30 @@ const CASES: Case[] = [
     mustNotSay: ['High Priest'],
     mustSay: [],
     why: 'The HP trap — High Priest\'s initials are HP but this is a stats question.',
+  },
+  {
+    question: 'should i put levin archangel in my wind team?',
+    mustSay: ['ATK'],
+    mustNotSay: ['swap her out', 'swap out levin', "won't help", 'will not help'],
+    why: 'The live contradiction: told a member to drop her from a Wind team, then listed her in the Wind meta team a minute later. Her Total ATK is element-agnostic.',
+  },
+  {
+    question: 'who is the main dps of the ice team',
+    mustSay: ['Polar Captain'],
+    mustNotSay: DECLINE,
+    why: 'Owner-verified: Polar Captain is the main DPS; Tyrant and Lich multiply his summons.',
+  },
+  {
+    question: 'is swordmaster worth investing in long term',
+    mustSay: ['early'],
+    mustNotSay: DECLINE,
+    why: 'Owner-verified nuance: most skippable Mythic long-term, but genuinely useful early game / F2P.',
+  },
+  {
+    question: 'which animarch should i get first',
+    mustSay: ['PvP'],
+    mustNotSay: DECLINE,
+    why: 'Was a raw decline in #tempest-ai. Now holds the selection rule: stun/disable for PvP, DPS for bosses, seasonal specials when available.',
   },
   // ── NEGATIVE CONTROLS ────────────────────────────────────────────────────
   // Declining is CORRECT here. If these start answering confidently, the fix

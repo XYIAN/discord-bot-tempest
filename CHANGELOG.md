@@ -4,6 +4,24 @@ All notable changes to Tempest Bot. The deploy pipeline posts the section
 matching the current package.json version to #changelog automatically —
 if a version has no section here, the git commit message is posted instead.
 
+## [0.7.0] - 2026-08-12
+
+### The guild owner's team-building knowledge, written in properly
+
+A large owner-verified drop covering the question members actually ask most: *who do I build, and who goes with whom?*
+
+**The big principle, now in every prompt:** element rarely locks a hero to a team. Team-wide buffs that name no element — Total ATK, CRIT Rate, CRIT DMG, HP, healing, EX-Weapon energy — work in **any** team; only lines that name an element (Wind DMG, Electro RES shred) need a matching comp. Judge a support by what its bonuses say, never by its element. Labels still have to be honest — a "Wind team" list can't quietly contain Fire heroes — but the Levin Archangel mistake (told to leave a Wind team she belonged in) can't come from the rules any more.
+
+**Role verdicts for thirteen heroes**, including: Polar Captain is the **main DPS of the Ice core** and a PvP must-have (Tyrant and Lich exist to multiply his tentacles — no point running them without him). Swordmaster is the most skippable Mythic long-term but genuinely good early-game/F2P. Starlight Weaver is top-tier **only** fully invested (EX-Weapon 50+) — her job is charging everyone else's EX-Weapons; Monkey King is the immediate-value Xeno instead, strong from star 0. Panda is the rare buffer who also deals damage and heals. Draconic Empress is the top Fire DPS, Valkyrie the top Electric (and heals on kills), and the best Wind DPS is a genuine debate between Windborne Ranger and Panda.
+
+**F2P guidance:** star level usually beats tier — a 6-star Seraph beats a 2-star Cheffy, and Seraph is the classic easy-to-star healer. Personalised team advice depends on the member's roster *and* star levels; the bot now knows to say what its general answer assumes.
+
+**Two new systems get their basics:** Animarch selection (stun/disable → PvP, DPS bonus → bosses, seasonal specials when available) and the **Array** — four sigils that absorb damage, boost attack, recharge after inactivity. Both marked honestly as basics, with details still to capture.
+
+### Verified against the real model, finally
+
+Every change above was checked with `answer-check.ts` against **gpt-4o-mini — the model that actually answers members**. All 13 cases pass, including the four new ones: Levin Archangel belongs in a Wind team, Polar Captain is the Ice main DPS, Swordmaster's early-game nuance survives, and "which animarch first?" now gets the selection rule instead of a decline. The negative controls still decline correctly — no inventing Fire treasures.
+
 ## [0.6.5] - 2026-08-12
 
 ### Levin Archangel is a universal ATK buffer, not an Electric-only pick
