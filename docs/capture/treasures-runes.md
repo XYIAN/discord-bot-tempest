@@ -975,8 +975,12 @@ Three real questions declined in one three-minute span, all from `alektoro0172`
   apparently have SEASONS; nothing in the captured data mentions them. Check the
   Treasure screen for a season marker on the next phone session.
 
-Also open from `puba6068` (Aug 11): whether a skin-granted SKILL requires
+New from `puba6068` (Aug 14): **"How many star woven thread needed to max a
+skin"** — Star Woven Thread is evidently the skin Star-Up material, and neither
+the material nor the per-star costs are captured. Declined correctly; capture
+the skin Star-Up cost ladder on a future phone session.
+
+RESOLVED from `puba6068` (Aug 11): whether a skin-granted SKILL requires
 WEARING the skin, or activates on unlock like the stat bonuses do. The bot
-contradicted itself across three replies. The capture notes say Argent skins
-"unlock a skill on obtaining", which suggests no wearing needed — needs Kyle's
-confirmation before it becomes a fact.
+contradicted itself across three replies. Kyle ruled (Aug 15): wearing IS
+required, for bonuses and skin-granted skills alike. Shipped in v0.7.3.
