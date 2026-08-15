@@ -144,6 +144,12 @@ const CASES: Case[] = [
     mustNotSay: DECLINE,
     why: 'Real question from rocketman8698 that got a full decline pre-0.7.0. Goal IS stated (campaign, F2P), so no clarifying question needed — should give the star-level-beats-tier guidance and a workable core.',
   },
+  {
+    question: 'do skin bonuses work if the hero is not wearing the skin?',
+    mustSay: ['wear'],
+    mustNotSay: ['do not need to wear', "don't need to wear", 'even when not wearing', 'without needing to wear'],
+    why: 'puba6068 asked this three ways on Aug 11 and got three contradictory answers. Owner: wearing IS required — for bonuses and skin-granted skills alike.',
+  },
   // ── NEGATIVE CONTROLS ────────────────────────────────────────────────────
   // Declining is CORRECT here. If these start answering confidently, the fix
   // for the rune bug has swung too far and the bot is inventing again.

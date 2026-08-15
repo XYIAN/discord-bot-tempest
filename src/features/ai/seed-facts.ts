@@ -189,12 +189,12 @@ export const SEED_FACTS: SeedFact[] = [
   {
     key: 'skins-are-not-cosmetic',
     category: 'gear',
-    text: 'Skins in Wittle Defender are not cosmetic. Every unlockable skin grants an account-wide bonus to ALL deployed heroes, not just the hero wearing it, and some skins carry a skill on top. Never describe skins as purely visual.',
+    text: 'Skins in Wittle Defender are not cosmetic, but they are also not passive collection bonuses: a skin\'s effects are only ACTIVE while the hero is WEARING that skin. Unlocking or obtaining a skin makes it available; it grants nothing until worn — and this applies to skin-granted SKILLS too, even when the skin page says the skill is "activated" or "unlocked on obtaining". While worn, the skin\'s bonus typically applies to ALL deployed heroes (e.g. +1% ATK/HP/DEF team-wide), so the scope is team-wide but the switch is wearing it. A hero wears one skin at a time, so per hero you choose which one skin\'s effects are live. Verified by the guild owner after the bot contradicted itself on this three times in one conversation.',
   },
   {
     key: 'default-skins-no-bonus',
     category: 'gear',
-    text: 'A hero\'s Default skin carries no bonus at all — it has no rarity chip and no bonus line. Only unlocked non-default skins grant the account-wide ATK/HP/DEF bonus.',
+    text: 'A hero\'s Default skin carries no bonus at all — it has no rarity chip and no bonus line. Non-default skins carry a bonus, which is active only while that skin is worn.',
   },
   {
     key: 'skin-bonus-not-predictable',

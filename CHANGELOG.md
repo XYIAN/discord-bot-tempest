@@ -4,6 +4,16 @@ All notable changes to Tempest Bot. The deploy pipeline posts the section
 matching the current package.json version to #changelog automatically —
 if a version has no section here, the git commit message is posted instead.
 
+## [0.7.3] - 2026-08-13
+
+### Skins require wearing — settled by the guild owner
+
+`puba6068` asked three times on Aug 11 whether a skin's effects work without wearing it, and got three contradictory answers. The facts were the problem: they described skin bonuses as "account-wide", an inference from the skin screens that turned out wrong.
+
+The owner's ruling: **a skin grants nothing until the hero wears it** — bonuses and skin-granted skills alike, even where the skin page says "activated" or "unlocked on obtaining". While worn, the bonus typically applies team-wide, so the *scope* is team-wide but the *switch* is wearing it. And since a hero wears one skin at a time, you're choosing which one skin's effects are live per hero.
+
+Both general skin facts rewritten; verified against the live model: *"No, skin bonuses only apply while the hero is wearing that skin."* 18/18 answer-check cases pass.
+
 ## [0.7.2] - 2026-08-13
 
 ### The bot was coining its own (wrong) abbreviations
