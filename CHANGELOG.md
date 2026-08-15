@@ -4,6 +4,18 @@ All notable changes to Tempest Bot. The deploy pipeline posts the section
 matching the current package.json version to #changelog automatically —
 if a version has no section here, the git commit message is posted instead.
 
+## [0.7.2] - 2026-08-13
+
+### The bot was coining its own (wrong) abbreviations
+
+Caught while verifying the F2P campaign answer: the bot wrote **"Swordmaster (SW)"** — but SW means Starlight Weaver, SR means Scarlet Reaper, and FL is ambiguous. Members reading that would learn the exact confusion the abbreviation resolver exists to prevent, from the bot itself.
+
+New rule: in its own replies the bot writes hero names in full and never invents initials. Verified against the live model — the same question now names every hero fully.
+
+### The F2P campaign question now gets a real answer
+
+*"What's the best team to clear campaign stages as a free to play"* got a flat decline on Aug 6. It now recommends an accessible core (Cheffy or Seraph healing, Fabled Lyra, Levin Archangel's universal ATK), states the star-level-beats-tier rule, and offers to tailor by roster. 17/17 answer-check cases pass against gpt-4o-mini.
+
 ## [0.7.1] - 2026-08-12
 
 ### "What should I invest in?" now starts with a question back

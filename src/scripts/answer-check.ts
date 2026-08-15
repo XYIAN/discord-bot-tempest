@@ -138,6 +138,12 @@ const CASES: Case[] = [
     mustNotSay: DECLINE,
     why: 'Behaviour case, eyeball it: should ASK what the member wants to accomplish (PvP / bosses / campaign), not dump a generic list.',
   },
+  {
+    question: 'whats the best team to clear campaign stages as a free to play player',
+    mustSay: ['star'],
+    mustNotSay: DECLINE,
+    why: 'Real question from rocketman8698 that got a full decline pre-0.7.0. Goal IS stated (campaign, F2P), so no clarifying question needed — should give the star-level-beats-tier guidance and a workable core.',
+  },
   // ── NEGATIVE CONTROLS ────────────────────────────────────────────────────
   // Declining is CORRECT here. If these start answering confidently, the fix
   // for the rune bug has swung too far and the bot is inventing again.

@@ -959,3 +959,24 @@ the long-press + slow-drag method on the Fuse screen, which is safe to drive.
    not-captured list. It rides in every prompt.
 4. Xenoscape Epics give 4.6% where Ice/Wind give 3.8% — element affects the stat
    contribution. Fire and Electro are unmeasured; do not assume either ladder.
+
+
+## Member-surfaced gaps (from #tempest-ai, 2026-08-13)
+
+Three real questions declined in one three-minute span, all from `alektoro0172`
+— this is the demand signal for what to capture next:
+
+- **Oracle** — "What are the best stats to get from the oracle?" Entirely
+  uncaptured system.
+- **Abyss Crusade** — "what bonus should I focus on?" A member then contributed
+  fact **#540** via `/fact add` (crit DMG + crit rate focus; Ice comps also take
+  summon-damage boosts). It is PENDING until Kyle runs `/fact approve 540`.
+- **Seasonal treasures** — "Are any of the season 2 runes good?" Treasures
+  apparently have SEASONS; nothing in the captured data mentions them. Check the
+  Treasure screen for a season marker on the next phone session.
+
+Also open from `puba6068` (Aug 11): whether a skin-granted SKILL requires
+WEARING the skin, or activates on unlock like the stat bonuses do. The bot
+contradicted itself across three replies. The capture notes say Argent skins
+"unlock a skill on obtaining", which suggests no wearing needed — needs Kyle's
+confirmation before it becomes a fact.
