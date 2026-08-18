@@ -81,11 +81,14 @@ shapes generalise:
   the real questions and asserts on the ANSWER.
 - `gh api repos/XYIAN/discord-bot-tempest/deployments` for deploy status.
 
-**Screen/browser control has exactly two legitimate uses here:** iPhone
-Mirroring to capture game data (below), and driving Discord in the browser AS
-Kyle to send a test message from his account — the bot ignores its own messages,
-so that is the only way to test a real member-shaped message. Everything else —
-reading, checking, measuring — has a text path; find it or write it.
+**Screen/browser control has exactly two legitimate uses here, each with its
+own tool:** (1) iPhone Mirroring via desktop control — ONLY for capturing game
+data from Wittle Defender; never drive other desktop apps with it. (2) Acting
+as Kyle on Discord (test messages, admin commands like `/fact approve`) — ONLY
+via **Claude in Chrome** (his real logged-in browser), never the desktop app.
+The bot ignores its own messages, which is why these need his account at all.
+Everything else — reading, checking, measuring — has a text path; find it or
+write it.
 
 ## Driving the game (iPhone Mirroring)
 
