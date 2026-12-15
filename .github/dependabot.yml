@@ -1,0 +1,32 @@
+# Weekly dependency PRs. Minor and patch bumps arrive as one grouped PR per
+# ecosystem; majors come one at a time so each can be read on its own.
+#
+# Merging any of these to main deploys to Railway like every other push, so
+# they wait for a human and the `ci` workflow, same as hand-written changes.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # typescript-eslint supports TypeScript below 6.1. Lift this when it moves.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
+      # @types/node follows the lowest Node the bot runs on, not the newest.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']

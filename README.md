@@ -1,5 +1,7 @@
 # ⛈️ Tempest Bot
 
+[![ci](https://github.com/XYIAN/discord-bot-tempest/actions/workflows/ci.yml/badge.svg)](https://github.com/XYIAN/discord-bot-tempest/actions/workflows/ci.yml)
+
 The Discord hub for the **Tempest** guild in **Wittle Defender** (Habby / Gorilla Studio) — community, recruiting, achievements, and an AI that learns the game from its players.
 
 ## Features
@@ -51,6 +53,8 @@ Auto-deploys from `main`. Set env vars (`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `G
 ```bash
 npm run typecheck && npm test && npm run lint
 ```
+
+GitHub Actions runs the same three checks plus `npm run build` on every pull request and every push to `main` ([ci.yml](.github/workflows/ci.yml)).
 
 Releases: bump `package.json` version + add a `## [x.y.z]` section to `CHANGELOG.md`, push to `main`. The bot announces itself.
 
