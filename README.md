@@ -11,7 +11,7 @@ The Discord hub for the **Tempest** guild in **Wittle Defender** (Habby / Gorill
 | **Activity ranks** | Chat to earn points; tier roles from Storm Recruit → Eye of the Storm. `/rank`, `/leaderboard` |
 | **Achievements** | Milestones for chatting, daily streaks, AI contributions, joining the guild. `/achievements` |
 | **Guild tools** | `/guild info`, `/guild apply` (pings officers), `/guild verify`; recruiting post every 2 days (persisted cadence) |
-| **Tempest AI** | Ask anything in #tempest-ai. Powered by Claude. Teach it with `/fact add` (moderated); a nightly memory-sync extracts new facts from conversations for review |
+| **Tempest AI** | Ask anything in #tempest-ai. Answers come from a reviewed fact base through an LLM (OpenAI `gpt-4o-mini` in production; an Anthropic adapter sits behind the same interface). Teach it with `/fact add` (moderated); a weekly memory-sync extracts new facts from conversations for review |
 | **Cross-server lobby** | Links members to the shared lobby channel; optional webhook relay across servers via `LOBBY_CHANNEL_IDS` |
 | **Autonomous releases** | Every Railway deploy posts a notice to #bot-logs and release notes to #changelog (from CHANGELOG.md, falling back to the commit message); warn/error logs stream to #bot-logs |
 
@@ -44,7 +44,7 @@ Create the server roles/channels named in `src/config/guild.ts` (or change the n
 
 ### Deploy (Railway)
 
-Auto-deploys from `main`. Set env vars (`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `GUILD_ID`, `OWNER_ID`, `ANTHROPIC_API_KEY`), mount a volume and set `DATA_DIR` to its path. Health check: `/health`.
+Auto-deploys from `main`. Set env vars (`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `GUILD_ID`, `OWNER_ID`, and `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`; if both are set the bot uses Anthropic), mount a volume and set `DATA_DIR` to its path. Health check: `/health`.
 
 ## Development
 
@@ -53,3 +53,7 @@ npm run typecheck && npm test && npm run lint
 ```
 
 Releases: bump `package.json` version + add a `## [x.y.z]` section to `CHANGELOG.md`, push to `main`. The bot announces itself.
+
+## License
+
+[MIT](LICENSE)
