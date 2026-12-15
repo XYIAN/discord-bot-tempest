@@ -1,4 +1,9 @@
-import 'dotenv/config';
+import { existsSync } from 'node:fs';
+
+// Local development only. Railway injects its variables directly and has no
+// .env file, so this is a no-op in production. Variables already set in the
+// environment win over the file, as they did with dotenv.
+if (existsSync('.env')) process.loadEnvFile('.env');
 
 export interface AppConfig {
   discordToken: string;
