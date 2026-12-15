@@ -54,6 +54,6 @@ Auto-deploys from `main`. Set env vars (`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `G
 npm run typecheck && npm test && npm run lint
 ```
 
-GitHub Actions runs the same three checks plus `npm run build` on every pull request and every push to `main` ([ci.yml](.github/workflows/ci.yml)).
+GitHub Actions runs the same three checks plus `npm run build`, on Node 24 and 26, on every pull request and every push to `main` ([ci.yml](.github/workflows/ci.yml)).
 
 Releases: bump `package.json` version + add a `## [x.y.z]` section to `CHANGELOG.md`, push to `main`. The bot announces itself.

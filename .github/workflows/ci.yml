@@ -1,4 +1,4 @@
-# The four checks CLAUDE.md asks for before every commit, plus the build
+# The three checks CLAUDE.md asks for before every commit, plus the build
 # Railway runs, on a clean checkout.
 #
 # Railway deploys `main` on push whether or not this passes. To make it wait
@@ -26,11 +26,17 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # 26 is the pin in .nvmrc. 24 is what Railway runs: Nixpacks resolves
+        # engines.node (>=24) to its newest Node, and it has no 26 yet.
+        node-version: [24, 26]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
