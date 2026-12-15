@@ -1,0 +1,39 @@
+# The four checks CLAUDE.md asks for before every commit, plus the build
+# Railway runs, on a clean checkout.
+#
+# Railway deploys `main` on push whether or not this passes. To make it wait
+# for a green run, enable "Wait for CI" on the service in the Railway dashboard.
+#
+# The suite is offline and free. The paid check that asks the real model
+# (src/scripts/answer-check.ts) is deliberately not run here.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Lets the checks be run by hand from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
