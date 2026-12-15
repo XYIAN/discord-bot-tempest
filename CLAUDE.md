@@ -1,6 +1,6 @@
 # Tempest Bot — agent notes
 
-Discord hub bot for the **Tempest** guild in **Wittle Defender** (Habby). TypeScript, discord.js v14, Node 22, deployed on Railway (auto-deploy from `main`).
+Discord hub bot for the **Tempest** guild in **Wittle Defender** (Habby). TypeScript, discord.js v14, Node 26 (24 on Railway), deployed on Railway (auto-deploy from `main`).
 
 ## Architecture rules (keep these invariants)
 
@@ -18,7 +18,7 @@ Discord hub bot for the **Tempest** guild in **Wittle Defender** (Habby). TypeSc
 - `npm run dev` — tsx watch mode
 - `npm run typecheck` / `npm test` / `npm run lint` — run all three before committing
 - `npm run build && npm start` — what Railway runs
-- **CI** — `.github/workflows/ci.yml` runs typecheck, lint, test and build on every PR and every push to `main`. It does NOT gate the deploy by itself: Railway deploys on push unless "Wait for CI" is enabled on the service.
+- **CI** — `.github/workflows/ci.yml` runs typecheck, lint, test and build on Node 24 and 26 on every PR and every push to `main`. It does NOT gate the deploy by itself: Railway deploys on push unless "Wait for CI" is enabled on the service.
 
 ## Gotchas
 
