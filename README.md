@@ -1,6 +1,7 @@
 # ⛈️ Tempest Bot
 
 [![ci](https://github.com/XYIAN/discord-bot-tempest/actions/workflows/ci.yml/badge.svg)](https://github.com/XYIAN/discord-bot-tempest/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The Discord hub for the **Tempest** guild in **Wittle Defender** (Habby / Gorilla Studio) — community, recruiting, achievements, and an AI that learns the game from its players.
 
